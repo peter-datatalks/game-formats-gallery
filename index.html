@@ -4,100 +4,322 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Formats Gallery</title>
-<meta name="claude:search" content="A gallery of playable browser game formats, shown like cartridges on an arcade shelf. Beat Master, a one-tap rhythm game on a concert stage; Match Mania, a white-label match-3 arcade game with sports, music, sponsor and festival themes; Tower Master, a physics tower-stacking game with branded cans and products; and Reaction Rush, a whack-a-target reflex challenge in a football goal, ice-hockey net, basketball court, handball goal, reaction wall or concert stage, measured in milliseconds; and Crowd Power, a live multiplayer audience game where a whole venue taps on their phones to power up the big screen, shown here as a single-page demo; and the Sports Arcade Collection, five one-finger sports games (penalty shooting, a basketball jump shot, an ice-hockey slapshot, a squash rally and a rugby conversion) with one shared branding admin. All play right on the page. Also: game showcase, demo shelf, portfolio of game prototypes.">
+<meta name="claude:search" content="A library of playable branded browser games for clubs, venues and sponsors, sorted into prize games (Tower Master, a physics can-stacking game with rewards; Match Mania, a match-3 game with a sponsor collection offer), arcade games with scores and leaderboards (Penalty Pro football penalties, Hoop Rush basketball, Slapshot ice hockey, Front Wall squash, Conversion rugby kicks, Reaction Rush reflex targets and Beat Master rhythm taps) and live venue games (Crowd Power, where the whole crowd taps their phones to power up the big screen). Each game has a landing page with a description and the playable game. Also: game showcase, demo library, white-label sports games.">
 <style>
 @font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Poppins;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-latin-800-normal.woff2) format('woff2')}
-/* VOICE occasion: a playful showcase you hand to a venue or sponsor
-   IDEA a shelf of game cartridges: each format is a boxed cart with its own screen art
-   PICTURE the Beat Master screen, a night stage with rings closing on the beat, drawn large
-   COLOUR brand: deep navy-purple #1f1451 ground and cases, orange #f35625 for the one action (navy text on it), white text
+/* VOICE occasion: a library you hand to a club, venue or sponsor
+   IDEA a tidy catalogue: three shelves by what the game is for, then one page per game where you read and play
+   COLOUR brand: deep navy-purple #1f1451 ground, #140c38/#2a1d66 surfaces, orange #f35625 for the one action (navy text on it), white text
    TYPE Poppins throughout: 800 for names, 400–700 for text
-   LAYOUT laptop: title row, then the featured cart (screen left 58%, label right), then the shelf; phone: title, screen, label, shelf */
-:root{color-scheme:dark;--bg:#1f1451;--ink:#ffffff;--case:#140c38;--case2:#2a1d66;--label:#2a1d66;--lab-ink:#ffffff;--coral:#f35625;--on-coral:#1f1451;--cyan:#ffb59c;--muted:rgba(255,255,255,.72);--slot:#261a5e}
+   LAYOUT library: title, category jump links, then one section per category with a card grid (3 / 2 / 1 columns)
+          game page: back link; laptop has text left and the game in a phone frame right (live games get a wide frame under the title); phone has title, game, then text */
+:root{color-scheme:dark;--bg:#1f1451;--ink:#fff;--case:#140c38;--case2:#2a1d66;--coral:#f35625;--on-coral:#1f1451;--focus:#ffb59c;--muted:rgba(255,255,255,.74)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(22px,3.6vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
 h2{font-size:clamp(24px,3vw,32px)}
 h3{font-size:20px}
 p{margin:0}
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:0}
-.top p{max-width:46ch;color:var(--muted);font-size:17px}
-.count{display:flex;gap:20px;font-weight:700;white-space:nowrap}
-.count b{font-family:Poppins,sans-serif;font-weight:800;font-size:32px;display:block;line-height:1}
-.count span{font-size:13px;color:var(--muted)}
-.cart{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);background:var(--case);border-radius:22px;padding:14px;gap:14px;box-shadow:0 10px 0 #0d0826}
-.screen{position:relative;border-radius:12px;overflow:hidden;min-height:360px;background:#0b0618;border:0;padding:0;cursor:pointer;display:block;width:100%}
-.screen svg{position:absolute;inset:0;width:100%;height:100%}
-.screen:focus-visible,.btn:focus-visible,.slot:focus-visible,.close:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.tap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--coral);color:var(--on-coral);font-weight:700;padding:10px 20px;border-radius:999px;white-space:nowrap;font-size:15px}
-.label{background:var(--label);color:var(--lab-ink);border-radius:12px;padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
-.genre{display:inline-flex;gap:8px;flex-wrap:wrap}
-.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--lab-ink) 10%,transparent)}
-.chip.live{background:var(--coral);color:var(--on-coral)}
-.label p{font-size:16px}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}
-dt{font-weight:700;white-space:nowrap}
-dd{margin:0;color:color-mix(in srgb,var(--lab-ink) 78%,transparent)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
-.btn{appearance:none;border:0;font:700 16px Poppins,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.btn.go{background:var(--coral);color:var(--on-coral)}
-.btn.go:hover{background:#ff6a3d}
-.btn.alt{background:transparent;color:var(--lab-ink);box-shadow:inset 0 0 0 2px currentColor}
-.btn.alt:hover{background:color-mix(in srgb,var(--lab-ink) 8%,transparent)}
-.shelf-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px}
-.shelf-head p{color:var(--muted)}
-.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:18px;border-bottom:10px solid var(--case)}
-.slot{appearance:none;border:0;text-align:left;font:inherit;color:inherit;background:none;padding:0;display:flex;flex-direction:column;gap:10px;cursor:pointer}
-.slot .art{aspect-ratio:4/3;border-radius:14px;background:var(--case);padding:8px;position:relative}
-.slot .art svg{width:100%;height:100%;border-radius:8px;display:block}
-.slot:hover .art{transform:translateY(-4px)}
-.slot .art{transition:transform .15s}
-.slot.soon{cursor:default}
-.slot.soon:hover .art{transform:none}
-.slot.soon .art{background:var(--slot);border:3px dashed color-mix(in srgb,var(--ink) 35%,transparent);display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 55%,transparent);font-size:44px;font-family:Poppins,sans-serif;font-weight:800}
-.slot h3{font-size:18px}
-.slot small{font-size:14px;color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.top{padding-bottom:0;display:flex;flex-direction:column;gap:14px}
+.top p{max-width:56ch;color:var(--muted);font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.jump a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:var(--case2)}
+.jump a:hover{background:#3a2a85}
+.cat-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:6px 20px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.cat-head p{color:var(--muted)}
+.cat-head .n{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--case);border-radius:18px;overflow:hidden;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 0 #0d0826}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 0 #0d0826}
+.card .art{aspect-ratio:16/10;position:relative;background:#0b0618}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.card-body p{color:var(--muted);font-size:15px}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
-.notes h3{margin-bottom:6px}
+.notes h3{margin-bottom:6px;font-size:18px}
 .notes p{color:var(--muted);font-size:15px}
 footer{font-size:14px;color:var(--muted);border-top:2px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:18px}
-#play{position:fixed;inset:0;z-index:20;background:#1f1451;display:none;flex-direction:column}
-#play.open{display:flex}
-#play header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(12px,env(safe-area-inset-left,0px));color:#fff;background:#140c38;font-weight:700}
-#play iframe{flex:1;border:0;width:100%;background:#1f1451}
-.close{appearance:none;border:0;background:var(--coral);color:var(--on-coral);font:700 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}
-@keyframes close{0%{transform:scale(2.3);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes hit{0%,88%{opacity:0;transform:scale(1)}94%{opacity:.9;transform:scale(1.25)}100%{opacity:0;transform:scale(1.5)}}
-.ring{transform-box:fill-box;transform-origin:center;animation:close 1.4s cubic-bezier(.4,0,.9,.6) infinite}
-.ring.b{animation-delay:.7s}
-.burst{transform-box:fill-box;transform-origin:center;animation:hit 1.4s linear infinite}
-@media(prefers-reduced-motion:reduce){.ring,.burst{animation:none}.ring.b{display:none}.slot .art{transition:none}}
-@media(max-width:860px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.cart{grid-template-columns:minmax(0,1fr)}.screen{min-height:0;aspect-ratio:16/11}}
-@media(max-width:420px){.count{display:none}}
+/* game page */
+#game[hidden],#home[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--case2)}
+.back:hover{background:#3a2a85}
+.land{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head stage" "body stage";gap:18px 48px;margin-top:22px;align-items:start}
+.land.wide{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "body"}
+.l-head{grid-area:head;display:flex;flex-direction:column;gap:10px}
+.kicker{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--case2)}
+.chip.cat{background:var(--coral);color:var(--on-coral);text-decoration:none}
+.lead{font-size:clamp(18px,2vw,21px);font-weight:600}
+.l-body{grid-area:body;display:flex;flex-direction:column;gap:18px;max-width:62ch}
+.l-body .about{color:var(--muted);font-size:16.5px}
+.how{background:var(--case);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.how b{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#ffd166}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0;font-size:15px}
+dt{font-weight:700;white-space:nowrap}
+dd{margin:0;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn.go{background:var(--coral);color:var(--on-coral);box-shadow:none}
+.btn.go:hover{background:#ff6a3d}
+.stage{grid-area:stage;position:sticky;top:16px}
+.device{width:min(400px,100%);height:min(820px,calc(100svh - 40px));background:var(--case);border-radius:30px;padding:10px;box-shadow:0 10px 0 #0d0826}
+.device iframe{width:100%;height:100%;border:0;border-radius:22px;background:#1f1451;display:block}
+.wide .stage{position:static}
+.wide .device{width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 40px);border-radius:22px}
+.wide .device iframe{border-radius:14px}
+.more{margin-top:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:12px}
+.more h2{font-size:20px}
+.more .jump a{background:var(--case)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-head{grid-template-columns:minmax(0,1fr) auto}.cat-head p{grid-column:1/-1;grid-row:2}}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}.land{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "body"}.stage{position:static}.device{width:100%;height:calc(100svh - 24px);border-radius:22px;padding:6px}.device iframe{border-radius:17px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.wide .device{aspect-ratio:auto;height:calc(100svh - 24px);max-height:none}}
 </style>
 </head>
 <body>
-<main>
+<main id="home">
   <section class="band top wrap">
-    <div>
-      <h1>Game formats</h1>
-      <p>Short branded browser games for venues, sponsors and artists. Pick a cartridge and play it right here.</p>
-    </div>
-    <div class="count"><div><b>6</b><span>playable</span></div><div><b>+</b><span>more coming</span></div></div>
+    <h1>Game library</h1>
+    <p>Short branded browser games for clubs, venues and sponsors. Pick a game to read about it and play it right here.</p>
+    <nav class="jump" aria-label="Categories"><a href="#cat-prize">Prize games</a><a href="#cat-arcade">Arcade games</a><a href="#cat-live">Live venue games</a></nav>
   </section>
 
-  <section class="band wrap" aria-labelledby="bm-title">
-    <article class="cart" id="beat-master">
-      <button class="screen" type="button" data-play="beat-master" aria-label="Play Beat Master">
-        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <section class="band wrap cat" id="cat-prize" aria-labelledby="h-prize">
+    <div class="cat-head"><h2 id="h-prize">Prize games</h2><p>Players chase a reward: hit a target to unlock a sponsor offer or enter a campaign draw.</p><span class="n">2 games</span></div>
+    <div class="grid">
+      <a class="card" href="#tower-master">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="tm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a8a"/><stop offset=".45" stop-color="#141a3a"/><stop offset="1" stop-color="#120a10"/></linearGradient>
+            <linearGradient id="tm-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8102e" stop-opacity=".45"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></linearGradient>
+            <linearGradient id="tm-ped" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1410"/><stop offset=".35" stop-color="#4a3626"/><stop offset="1" stop-color="#140e0b"/></linearGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#tm-sky)"/>
+          <g fill="#fff" opacity=".7"><circle cx="70" cy="40" r="1.5"/><circle cx="150" cy="22" r="1"/><circle cx="520" cy="30" r="1.5"/><circle cx="590" cy="70" r="1"/><circle cx="450" cy="14" r="1"/></g>
+          <polygon points="80,120 100,120 220,420 90,420" fill="url(#tm-beam)"/>
+          <polygon points="560,120 540,120 470,420 360,420" fill="url(#tm-beam)"/>
+          <line x1="0" y1="232" x2="640" y2="232" stroke="#f5c542" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>
+          <text x="16" y="226" font-family="Poppins, sans-serif" font-weight="800" font-size="14" fill="#f5c542">5 ✓</text>
+          <rect x="0" y="-2" width="640" height="14" fill="#f5c542"/><g fill="#111"><polygon points="0,-2 12,-2 4,12 -8,12"/><polygon points="28,-2 40,-2 32,12 20,12"/><polygon points="56,-2 68,-2 60,12 48,12"/><polygon points="84,-2 96,-2 88,12 76,12"/><polygon points="112,-2 124,-2 116,12 104,12"/><polygon points="140,-2 152,-2 144,12 132,12"/><polygon points="168,-2 180,-2 172,12 160,12"/><polygon points="196,-2 208,-2 200,12 188,12"/><polygon points="224,-2 236,-2 228,12 216,12"/><polygon points="252,-2 264,-2 256,12 244,12"/><polygon points="280,-2 292,-2 284,12 272,12"/><polygon points="308,-2 320,-2 312,12 300,12"/><polygon points="336,-2 348,-2 340,12 328,12"/><polygon points="364,-2 376,-2 368,12 356,12"/><polygon points="392,-2 404,-2 396,12 384,12"/><polygon points="420,-2 432,-2 424,12 412,12"/><polygon points="448,-2 460,-2 452,12 440,12"/><polygon points="476,-2 488,-2 480,12 468,12"/><polygon points="504,-2 516,-2 508,12 496,12"/><polygon points="532,-2 544,-2 536,12 524,12"/><polygon points="560,-2 572,-2 564,12 552,12"/><polygon points="588,-2 600,-2 592,12 580,12"/><polygon points="616,-2 628,-2 620,12 608,12"/><polygon points="644,-2 656,-2 648,12 636,12"/></g>
+          <rect x="300" y="12" width="70" height="26" rx="5" fill="#1f2937"/><circle cx="362" cy="20" r="3" fill="#22c55e"/>
+          <line x1="332" y1="38" x2="332" y2="-0" stroke="#d1d5db" stroke-width="2"/><line x1="338" y1="38" x2="338" y2="0" stroke="#d1d5db" stroke-width="2"/>
+          <rect x="312" y="34" width="46" height="10" rx="3" fill="#374151"/>
+          <rect x="268" y="352" width="104" height="18" rx="3" fill="#cfcfd4"/>
+          <rect x="278" y="370" width="84" height="60" fill="url(#tm-ped)"/>
+          <g transform="translate(320 322) rotate(0)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c8102e"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(324 262) rotate(0)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c3c9d2"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#1d4ed8"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(317 202) rotate(1)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#1e3a8a"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(326 142) rotate(-1)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#15803d"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(330 82) rotate(2)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#d4a72c"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#111"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(335 22) rotate(3)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c8102e"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(341 -38) rotate(4)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c3c9d2"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#1d4ed8"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g>
+          <text x="472" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">TOWER</text>
+          <text x="472" y="124" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">MASTER</text>
+          <text x="472" y="150" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#f5c542">18 CANS  ·  PERFECT!</text>
+          <g fill="#030206"><circle cx="40" cy="392" r="9"/><rect x="30" y="400" width="20" height="30"/><circle cx="90" cy="388" r="9"/><rect x="80" y="396" width="20" height="30"/><rect x="96" y="356" width="5" height="36"/><circle cx="150" cy="394" r="9"/><rect x="140" y="402" width="20" height="30"/><circle cx="210" cy="390" r="9"/><rect x="200" y="398" width="20" height="30"/><circle cx="430" cy="392" r="9"/><rect x="420" y="400" width="20" height="30"/><circle cx="490" cy="388" r="9"/><rect x="480" y="396" width="20" height="30"/><rect x="497" y="352" width="5" height="38"/><circle cx="550" cy="394" r="9"/><rect x="540" y="402" width="20" height="30"/><circle cx="605" cy="390" r="9"/><rect x="595" y="398" width="20" height="30"/></g>
+        </svg></div>
+        <div class="card-body"><h3>Tower Master</h3><p>Stack branded products from a swinging crane and unlock rewards as your tower climbs.</p></div>
+      </a>
+      <a class="card" href="#match-mania">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="mm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a4a"/><stop offset="1" stop-color="#050a1c"/></linearGradient>
+            <linearGradient id="mm-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3e"/><stop offset="1" stop-color="#0c3a1d"/></linearGradient>
+            <linearGradient id="mm-flood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#mm-sky)"/>
+          <polygon points="60,0 90,0 230,300 120,300" fill="url(#mm-flood)"/>
+          <polygon points="580,0 550,0 520,300 410,300" fill="url(#mm-flood)"/>
+          <rect x="0" y="330" width="640" height="90" fill="url(#mm-pitch)"/>
+          <rect x="170" y="118" width="300" height="12" rx="3" fill="#05020c"/>
+          <text x="320" y="128" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#ffc93c" letter-spacing="2">MATCHDAY CHALLENGE  ◆  POWERED BY PULSE</text>
+          <rect x="188" y="138" width="264" height="224" rx="16" fill="#0a1430" opacity=".9" stroke="#fff6d6" stroke-opacity=".15"/>
+          <rect x="207" y="157" width="26" height="26" rx="6" fill="#2f6bff"/><polygon points="260,155 275,182 245,182" fill="#39ffb6"/><circle cx="300" cy="170" r="14" fill="#ffc93c"/><polygon points="340,155 355,182 325,182" fill="#ff9f1c"/><circle cx="380" cy="170" r="14" fill="#ff5a4e"/><circle cx="420" cy="170" r="14" fill="#ff5a4e"/><rect x="207" y="197" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="260" cy="210" r="14" fill="#ffc93c"/><circle cx="300" cy="210" r="14" fill="#ffc93c"/><circle cx="340" cy="210" r="14" fill="#ffc93c"/><circle cx="380" cy="210" r="14" fill="#ff5a4e"/><rect x="407" y="197" width="26" height="26" rx="6" fill="#b14dff"/><polygon points="220,235 235,262 205,262" fill="#39ffb6"/><rect x="242" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="260" cy="250" r="14" fill="#ffc93c"/><rect x="282" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="300" cy="250" r="14" fill="#ffc93c"/><rect x="322" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="340" cy="250" r="14" fill="#ffc93c"/><rect x="367" y="237" width="26" height="26" rx="6" fill="#b14dff"/><polygon points="420,235 435,262 405,262" fill="#39ffb6"/><polygon points="220,275 235,302 205,302" fill="#39ffb6"/><rect x="247" y="277" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="300" cy="290" r="14" fill="#ffc93c"/><polygon points="340,275 355,302 325,302" fill="#39ffb6"/><rect x="367" y="277" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="420" cy="290" r="14" fill="#ffc93c"/><polygon points="220,315 235,342 205,342" fill="#ff9f1c"/><polygon points="260,315 275,342 245,342" fill="#39ffb6"/><polygon points="300,315 315,342 285,342" fill="#39ffb6"/><rect x="327" y="317" width="26" height="26" rx="6" fill="#2f6bff"/><rect x="367" y="317" width="26" height="26" rx="6" fill="#2f6bff"/><polygon points="420,315 435,342 405,342" fill="#39ffb6"/>
+          <text x="320" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">MATCH MANIA</text>
+          <text x="320" y="88" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#ffc93c">CASCADE ×3  ·  2,530 PTS</text>
+        </svg></div>
+        <div class="card-body"><h3>Match Mania</h3><p>Match three, build combos and collect sponsor products to unlock a half-time offer.</p></div>
+      </a>
+    </div>
+  </section>
+  <section class="band wrap cat" id="cat-arcade" aria-labelledby="h-arcade">
+    <div class="cat-head"><h2 id="h-arcade">Arcade games</h2><p>Quick score chasers. Every round ends with a score, a personal best and a place on the leaderboard.</p><span class="n">7 games</span></div>
+    <div class="grid">
+      <a class="card" href="#penalty-pro">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="fb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0828"/><stop offset="1" stop-color="#2a1d66"/></linearGradient>
+<radialGradient id="fb-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="420" fill="url(#fb-sky)"/>
+<circle cx="70" cy="40" r="90" fill="url(#fb-flood)" opacity=".55"/><circle cx="570" cy="40" r="90" fill="url(#fb-flood)" opacity=".55"/>
+<g fill="#fffbe6"><rect x="46" y="26" width="48" height="16" rx="4"/><rect x="546" y="26" width="48" height="16" rx="4"/></g>
+<rect y="100" width="640" height="104" fill="#1a1150"/>
+<circle cx="-10" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="14" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="38" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="57" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="81" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="100" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="124" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="148" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="167" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="191" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="210" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="234" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="258" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="277" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="301" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="320" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="344" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="368" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="387" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="411" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="430" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="454" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="478" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="497" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="521" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="540" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="564" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="588" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="607" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="631" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="1" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="25" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="49" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="68" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="92" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="111" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="135" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="159" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="178" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="202" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="221" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="245" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="269" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="288" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="312" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="331" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="355" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="379" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="398" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="422" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="441" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="465" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="489" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="508" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="532" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="551" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="575" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="599" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="618" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="642" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="12" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="36" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="60" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="79" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="103" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="122" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="146" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="170" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="189" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="213" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="232" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="256" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="280" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="299" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="323" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="342" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="366" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="390" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="409" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="433" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="452" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="476" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="500" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="519" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="543" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="562" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="586" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="610" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="629" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="-7" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="23" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="47" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="71" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="90" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="114" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="133" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="157" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="181" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="200" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="224" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="243" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="267" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="291" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="310" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="334" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="353" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="377" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="401" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="420" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="444" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="463" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="487" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="511" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="530" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="554" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="573" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="597" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="621" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="640" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="4" cy="186" r="7" fill="#ffffff" opacity="0.55"/>
+<rect y="202" width="640" height="30" fill="#140c38"/>
+<g font-family="Poppins,sans-serif" font-weight="800" font-size="15" letter-spacing="1">
+<rect x="20" y="207" width="180" height="20" rx="3" fill="#f35625"/><text x="110" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+<rect x="440" y="207" width="180" height="20" rx="3" fill="#f35625"/><text x="530" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+</g>
+<rect y="232" width="640" height="188" fill="#2a8a48"/>
+<g fill="#319a52"><rect y="262" width="640" height="26"/><rect y="314" width="640" height="34"/><rect y="384" width="640" height="36"/></g>
+<rect x="160" y="226" width="320" height="10" fill="#000" opacity=".18"/>
+<g stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5"><path d="M176 128V226" /><path d="M190 128V226" /><path d="M204 128V226" /><path d="M218 128V226" /><path d="M232 128V226" /><path d="M246 128V226" /><path d="M260 128V226" /><path d="M274 128V226" /><path d="M288 128V226" /><path d="M302 128V226" /><path d="M316 128V226" /><path d="M330 128V226" /><path d="M344 128V226" /><path d="M358 128V226" /><path d="M372 128V226" /><path d="M386 128V226" /><path d="M400 128V226" /><path d="M414 128V226" /><path d="M428 128V226" /><path d="M442 128V226" /><path d="M456 128V226" /><path d="M168 136H472" /><path d="M168 150H472" /><path d="M168 164H472" /><path d="M168 178H472" /><path d="M168 192H472" /><path d="M168 206H472" /><path d="M168 220H472" /></g>
+<path d="M162 232V122H478V232" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"/>
+<g transform="translate(330 168)"><rect x="-16" y="-6" width="32" height="40" rx="10" fill="#ffd166"/><circle cy="-18" r="12" fill="#f2c79b"/><rect x="-48" y="-2" width="34" height="11" rx="5" fill="#ffd166" transform="rotate(-24)"/><rect x="14" y="-12" width="34" height="11" rx="5" fill="#ffd166" transform="rotate(-24)"/><rect x="-14" y="32" width="11" height="26" rx="5" fill="#1f1451"/><rect x="3" y="32" width="11" height="26" rx="5" fill="#1f1451"/><circle cx="-52" cy="16" r="7" fill="#f35625"/><circle cx="50" cy="-34" r="7" fill="#f35625"/></g>
+<path d="M330 382C300 300 360 220 432 148" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+<circle cx="432" cy="148" r="18" fill="none" stroke="#ffd166" stroke-width="4"/>
+<ellipse cx="330" cy="398" rx="34" ry="8" fill="#000" opacity=".25"/>
+<g transform="translate(330 372)"><circle r="26" fill="#ffffff"/><path d="M0-9l8.6 6.2-3.3 10.1H-5.3L-8.6-2.8Z" fill="#1f1451"/><path d="M0-26V-9M8.6-2.8L24-8M5.3 7.3L14 21M-5.3 7.3L-14 21M-8.6-2.8L-24-8" stroke="#1f1451" stroke-width="2.4"/></g>
+</svg></div>
+        <div class="card-body"><h3>Penalty Pro</h3><p>Swipe to shoot and bend the ball past the keeper.</p></div>
+      </a>
+      <a class="card" href="#hoop-rush">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0828"/><stop offset="1" stop-color="#2a1d66"/></linearGradient>
+<radialGradient id="bb-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="420" fill="url(#bb-sky)"/>
+<circle cx="70" cy="40" r="90" fill="url(#bb-flood)" opacity=".55"/><circle cx="570" cy="40" r="90" fill="url(#bb-flood)" opacity=".55"/>
+<g fill="#fffbe6"><rect x="46" y="26" width="48" height="16" rx="4"/><rect x="546" y="26" width="48" height="16" rx="4"/></g>
+<rect y="100" width="640" height="104" fill="#1a1150"/>
+<circle cx="-10" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="14" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="38" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="57" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="81" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="100" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="124" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="148" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="167" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="191" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="210" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="234" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="258" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="277" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="301" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="320" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="344" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="368" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="387" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="411" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="430" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="454" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="478" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="497" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="521" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="540" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="564" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="588" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="607" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="631" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="1" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="25" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="49" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="68" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="92" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="111" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="135" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="159" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="178" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="202" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="221" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="245" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="269" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="288" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="312" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="331" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="355" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="379" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="398" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="422" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="441" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="465" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="489" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="508" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="532" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="551" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="575" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="599" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="618" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="642" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="12" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="36" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="60" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="79" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="103" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="122" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="146" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="170" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="189" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="213" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="232" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="256" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="280" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="299" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="323" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="342" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="366" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="390" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="409" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="433" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="452" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="476" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="500" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="519" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="543" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="562" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="586" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="610" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="629" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="-7" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="23" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="47" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="71" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="90" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="114" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="133" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="157" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="181" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="200" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="224" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="243" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="267" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="291" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="310" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="334" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="353" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="377" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="401" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="420" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="444" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="463" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="487" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="511" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="530" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="554" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="573" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="597" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="621" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="640" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="4" cy="186" r="7" fill="#ffffff" opacity="0.55"/>
+<rect y="202" width="640" height="30" fill="#140c38"/>
+<g font-family="Poppins,sans-serif" font-weight="800" font-size="15" letter-spacing="1">
+<rect x="20" y="207" width="180" height="20" rx="3" fill="#f35625"/><text x="110" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+<rect x="440" y="207" width="180" height="20" rx="3" fill="#f35625"/><text x="530" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+</g>
+<rect y="232" width="640" height="188" fill="#c98b4f"/>
+<g stroke="#a86f39" stroke-width="2"><path d="M0 232L-192 420" /><path d="M40 232L-128 420" /><path d="M80 232L-64 420" /><path d="M120 232L0 420" /><path d="M160 232L64 420" /><path d="M200 232L128 420" /><path d="M240 232L192 420" /><path d="M280 232L256 420" /><path d="M320 232L320 420" /><path d="M360 232L384 420" /><path d="M400 232L448 420" /><path d="M440 232L512 420" /><path d="M480 232L576 420" /><path d="M520 232L640 420" /><path d="M560 232L704 420" /><path d="M600 232L768 420" /><path d="M640 232L832 420" /></g>
+<path d="M200 420L246 300H394L440 420" fill="#f35625" opacity=".55"/>
+<path d="M246 300H394" stroke="#ffffff" stroke-width="5"/><ellipse cx="320" cy="300" rx="52" ry="14" fill="none" stroke="#ffffff" stroke-width="5"/>
+<rect x="314" y="190" width="12" height="80" fill="#3a2f6e"/>
+<rect x="236" y="96" width="168" height="104" rx="6" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-width="6"/>
+<rect x="290" y="146" width="60" height="44" fill="none" stroke="#ffffff" stroke-width="5"/>
+<g stroke="#ffffff" stroke-width="2.5" stroke-opacity=".85" fill="none"><path d="M296 196L304 240M312 196L314 240M328 196L326 240M344 196L336 240M296 196L336 240M344 196L304 240" /></g>
+<ellipse cx="320" cy="196" rx="28" ry="7" fill="none" stroke="#f35625" stroke-width="6"/>
+<path d="M150 380C170 220 250 120 316 150" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+<g transform="translate(316 132)"><circle r="22" fill="#e8772e"/><path d="M-22 0H22M0-22V22M-15-16C-5-6-5 6-15 16M15-16C5-6 5 6 15 16" fill="none" stroke="#5b2a0c" stroke-width="2.4"/></g>
+</svg></div>
+        <div class="card-body"><h3>Hoop Rush</h3><p>Flick the ball into the hoop; nothing but net scores extra.</p></div>
+      </a>
+      <a class="card" href="#slapshot">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="ih-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0828"/><stop offset="1" stop-color="#2a1d66"/></linearGradient>
+<radialGradient id="ih-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="420" fill="url(#ih-sky)"/>
+<circle cx="70" cy="40" r="90" fill="url(#ih-flood)" opacity=".55"/><circle cx="570" cy="40" r="90" fill="url(#ih-flood)" opacity=".55"/>
+<g fill="#fffbe6"><rect x="46" y="26" width="48" height="16" rx="4"/><rect x="546" y="26" width="48" height="16" rx="4"/></g>
+<rect y="100" width="640" height="104" fill="#1a1150"/>
+<circle cx="-10" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="14" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="38" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="57" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="81" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="100" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="124" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="148" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="167" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="191" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="210" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="234" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="258" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="277" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="301" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="320" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="344" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="368" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="387" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="411" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="430" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="454" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="478" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="497" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="521" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="540" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="564" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="588" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="607" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="631" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="1" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="25" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="49" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="68" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="92" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="111" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="135" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="159" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="178" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="202" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="221" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="245" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="269" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="288" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="312" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="331" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="355" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="379" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="398" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="422" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="441" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="465" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="489" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="508" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="532" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="551" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="575" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="599" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="618" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="642" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="12" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="36" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="60" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="79" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="103" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="122" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="146" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="170" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="189" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="213" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="232" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="256" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="280" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="299" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="323" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="342" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="366" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="390" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="409" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="433" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="452" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="476" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="500" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="519" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="543" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="562" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="586" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="610" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="629" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="-7" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="23" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="47" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="71" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="90" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="114" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="133" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="157" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="181" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="200" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="224" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="243" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="267" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="291" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="310" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="334" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="353" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="377" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="401" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="420" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="444" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="463" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="487" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="511" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="530" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="554" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="573" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="597" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="621" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="640" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="4" cy="186" r="7" fill="#ffffff" opacity="0.55"/>
+<rect y="202" width="640" height="30" fill="#140c38"/>
+<g font-family="Poppins,sans-serif" font-weight="800" font-size="15" letter-spacing="1">
+<rect x="20" y="207" width="180" height="20" rx="3" fill="#38bdf8"/><text x="110" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+<rect x="440" y="207" width="180" height="20" rx="3" fill="#38bdf8"/><text x="530" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+</g>
+<rect y="232" width="640" height="188" fill="#e8f3fb"/>
+<g fill="#ffffff" opacity=".7"><path d="M40 300H220L200 306H30Z"/><path d="M420 350H610L600 356H400Z"/></g>
+<rect y="262" width="640" height="6" fill="#c8102e" opacity=".75"/>
+<path d="M210 232Q320 300 430 232Z" fill="#7cc4ee" opacity=".55"/><path d="M210 232Q320 300 430 232" fill="none" stroke="#c8102e" stroke-width="4"/>
+<g stroke="#1f1451" stroke-opacity=".35" stroke-width="1.5"><path d="M238 150V226" /><path d="M250 150V226" /><path d="M262 150V226" /><path d="M274 150V226" /><path d="M286 150V226" /><path d="M298 150V226" /><path d="M310 150V226" /><path d="M322 150V226" /><path d="M334 150V226" /><path d="M346 150V226" /><path d="M358 150V226" /><path d="M370 150V226" /><path d="M382 150V226" /><path d="M394 150V226" /><path d="M232 158H408" /><path d="M232 170H408" /><path d="M232 182H408" /><path d="M232 194H408" /><path d="M232 206H408" /><path d="M232 218H408" /></g>
+<path d="M232 232V146H408V232" fill="none" stroke="#c8102e" stroke-width="9" stroke-linejoin="round"/>
+<g transform="translate(320 196)"><rect x="-38" y="6" width="26" height="36" rx="8" fill="#ffffff" stroke="#1f1451" stroke-width="3"/><rect x="12" y="6" width="26" height="36" rx="8" fill="#ffffff" stroke="#1f1451" stroke-width="3"/><rect x="-22" y="-28" width="44" height="40" rx="12" fill="#f35625"/><circle cy="-38" r="14" fill="#ffffff" stroke="#1f1451" stroke-width="3"/><path d="M-8-40H8M-8-34H8" stroke="#1f1451" stroke-width="2"/><rect x="30" y="-20" width="28" height="34" rx="6" fill="#ffd166"/></g>
+<path d="M300 390L360 236" fill="none" stroke="#1f1451" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".55"/>
+<path d="M300 390L262 360" stroke="#f35625" stroke-width="6" stroke-dasharray="4 8" stroke-linecap="round" opacity=".9"/>
+<g transform="translate(150 372) rotate(-18)"><rect x="0" y="-6" width="190" height="12" rx="5" fill="#3a2f6e"/><path d="M180-6H232Q244-6 244 8V14H180Z" fill="#1f1451"/></g>
+<ellipse cx="300" cy="392" rx="24" ry="8" fill="#111" /><ellipse cx="300" cy="388" rx="24" ry="8" fill="#2b2b33"/>
+</svg></div>
+        <div class="card-body"><h3>Slapshot</h3><p>Pull back and fire the puck past the goalie.</p></div>
+      </a>
+      <a class="card" href="#front-wall">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sq-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1fb"/><stop offset="1" stop-color="#d9d3ec"/></linearGradient>
+<linearGradient id="sq-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a466"/><stop offset="1" stop-color="#b47a3e"/></linearGradient>
+<radialGradient id="sq-glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".9"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="420" fill="#1f1451"/>
+<path d="M0 0H130L160 250L0 420Z" fill="#2a1d66"/><path d="M640 0H510L480 250L640 420Z" fill="#2a1d66"/>
+<g fill="#ffd166" opacity=".55"><circle cx="40" cy="80" r="7"/><circle cx="70" cy="120" r="7"/><circle cx="34" cy="160" r="7"/><circle cx="600" cy="90" r="7"/><circle cx="572" cy="140" r="7"/><circle cx="606" cy="180" r="7"/></g>
+<g fill="#f35625" opacity=".6"><circle cx="64" cy="70" r="7"/><circle cx="44" cy="124" r="7"/><circle cx="580" cy="110" r="7"/><circle cx="598" cy="150" r="7"/></g>
+<rect x="130" y="20" width="380" height="230" fill="url(#sq-wall)"/>
+<path d="M130 42H510" stroke="#c8102e" stroke-width="5"/><path d="M130 140H510" stroke="#c8102e" stroke-width="4"/>
+<rect x="130" y="216" width="380" height="34" fill="#2a1d66"/>
+<g font-family="Poppins,sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="#ffd166"><text x="226" y="238" text-anchor="middle">BRIVO COLA</text><text x="414" y="238" text-anchor="middle">DATA TALKS FC</text></g>
+<text x="320" y="112" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="34" fill="#1f1451" opacity=".12">BRIVO</text>
+<circle cx="420" cy="90" r="56" fill="url(#sq-glow)"/>
+<rect x="392" y="62" width="56" height="56" rx="6" fill="#1f1451" stroke="#ffd166" stroke-width="5"/><circle cx="420" cy="90" r="12" fill="none" stroke="#ffd166" stroke-width="4"/>
+<path d="M160 250H480L640 420H0Z" fill="url(#sq-floor)"/>
+<path d="M320 250V330M80 330H560" stroke="#c8102e" stroke-width="4"/>
+<path d="M300 380C330 250 380 130 410 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".85"/>
+<g transform="translate(300 378) rotate(-30)"><ellipse rx="34" ry="44" fill="none" stroke="#f35625" stroke-width="7"/><path d="M-22-24L22 24M-28 0H28M-22 24L22-24M0-40V40" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/><rect x="-5" y="42" width="10" height="56" rx="4" fill="#1f1451"/></g>
+<circle cx="410" cy="100" r="10" fill="#111"/><circle cx="406" cy="97" r="2.5" fill="#ffd166"/><circle cx="412" cy="97" r="2.5" fill="#ffd166"/>
+</svg></div>
+        <div class="card-body"><h3>Front Wall</h3><p>Slide to reach the ball, keep the rally alive and hit the glowing targets.</p></div>
+      </a>
+      <a class="card" href="#conversion">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="rg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0828"/><stop offset="1" stop-color="#2a1d66"/></linearGradient>
+<radialGradient id="rg-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="420" fill="url(#rg-sky)"/>
+<circle cx="70" cy="40" r="90" fill="url(#rg-flood)" opacity=".55"/><circle cx="570" cy="40" r="90" fill="url(#rg-flood)" opacity=".55"/>
+<g fill="#fffbe6"><rect x="46" y="26" width="48" height="16" rx="4"/><rect x="546" y="26" width="48" height="16" rx="4"/></g>
+<rect y="100" width="640" height="104" fill="#1a1150"/>
+<circle cx="-10" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="14" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="38" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="57" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="81" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="100" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="124" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="148" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="167" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="191" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="210" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="234" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="258" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="277" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="301" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="320" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="344" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="368" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="387" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="411" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="430" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="454" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="478" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="497" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="521" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="540" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="564" cy="120" r="7" fill="#ffffff" opacity="0.75"/><circle cx="588" cy="120" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="607" cy="120" r="7" fill="#f35625" opacity="0.55"/><circle cx="631" cy="120" r="7" fill="#ffd166" opacity="0.65"/><circle cx="1" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="25" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="49" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="68" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="92" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="111" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="135" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="159" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="178" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="202" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="221" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="245" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="269" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="288" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="312" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="331" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="355" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="379" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="398" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="422" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="441" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="465" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="489" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="508" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="532" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="551" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="575" cy="142" r="7" fill="#ffd166" opacity="0.85"/><circle cx="599" cy="142" r="7" fill="#ffffff" opacity="0.55"/><circle cx="618" cy="142" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="642" cy="142" r="7" fill="#f35625" opacity="0.75"/><circle cx="12" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="36" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="60" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="79" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="103" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="122" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="146" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="170" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="189" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="213" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="232" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="256" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="280" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="299" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="323" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="342" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="366" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="390" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="409" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="433" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="452" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="476" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="500" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="519" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="543" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="562" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="586" cy="164" r="7" fill="#f35625" opacity="0.55"/><circle cx="610" cy="164" r="7" fill="#ffd166" opacity="0.65"/><circle cx="629" cy="164" r="7" fill="#ffffff" opacity="0.75"/><circle cx="-7" cy="164" r="7" fill="#8f7fd6" opacity="0.85"/><circle cx="23" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="47" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="71" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="90" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="114" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="133" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="157" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="181" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="200" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="224" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="243" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="267" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="291" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="310" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="334" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="353" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="377" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="401" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="420" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="444" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="463" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="487" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="511" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="530" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="554" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="573" cy="186" r="7" fill="#ffffff" opacity="0.55"/><circle cx="597" cy="186" r="7" fill="#8f7fd6" opacity="0.65"/><circle cx="621" cy="186" r="7" fill="#f35625" opacity="0.75"/><circle cx="640" cy="186" r="7" fill="#ffd166" opacity="0.85"/><circle cx="4" cy="186" r="7" fill="#ffffff" opacity="0.55"/>
+<rect y="202" width="640" height="30" fill="#140c38"/>
+<g font-family="Poppins,sans-serif" font-weight="800" font-size="15" letter-spacing="1">
+<rect x="20" y="207" width="180" height="20" rx="3" fill="#f35625"/><text x="110" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+<rect x="440" y="207" width="180" height="20" rx="3" fill="#f35625"/><text x="530" y="222" text-anchor="middle" fill="#1f1451">BRIVO COLA</text>
+</g>
+<rect y="232" width="640" height="188" fill="#2a8a48"/>
+<g fill="#319a52"><rect y="262" width="640" height="26"/><rect y="314" width="640" height="34"/><rect y="384" width="640" height="36"/></g>
+<path d="M0 250H640" stroke="#ffffff" stroke-width="4" opacity=".8"/>
+<g stroke="#ffffff" stroke-width="9" stroke-linecap="round"><path d="M250 236V30"/><path d="M390 236V30"/><path d="M250 150H390"/></g>
+<g fill="#f35625"><rect x="240" y="196" width="20" height="42" rx="4"/><rect x="380" y="196" width="20" height="42" rx="4"/></g>
+<g transform="translate(470 70)"><path d="M0 0V60" stroke="#ffffff" stroke-width="4"/><path d="M2 2Q30 6 56 2Q40 14 56 24Q30 20 2 24Z" fill="#ffd166"/></g>
+<path d="M300 380C300 260 312 150 322 90" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".85"/>
+<g transform="translate(322 90) rotate(-30)"><ellipse rx="16" ry="10" fill="#ffffff"/><path d="M-6-3H6M-6 3H6" stroke="#f35625" stroke-width="2"/></g>
+<path d="M276 402L300 366L324 402Z" fill="#ffd166"/>
+<g transform="translate(300 352) rotate(-8)"><ellipse rx="22" ry="34" fill="#ffffff"/><path d="M0-34V34" stroke="#f35625" stroke-width="3"/><path d="M-6-12H6M-6-4H6M-6 4H6" stroke="#1f1451" stroke-width="2"/></g>
+<ellipse cx="300" cy="404" rx="40" ry="8" fill="#000" opacity=".2"/>
+</svg></div>
+        <div class="card-body"><h3>Conversion</h3><p>Hold to charge, release to kick, and allow for the wind.</p></div>
+      </a>
+      <a class="card" href="#reaction-rush">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="rr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050913"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>
+            <linearGradient id="rr-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145a2a"/><stop offset="1" stop-color="#1f7a3a"/></linearGradient>
+            <radialGradient id="rr-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+            <radialGradient id="rr-gold"><stop offset="0" stop-color="#facc15" stop-opacity=".7"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient>
+            <pattern id="rr-net" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="640" height="420" fill="url(#rr-sky)"/>
+          <circle cx="70" cy="30" r="70" fill="url(#rr-flood)"/><circle cx="570" cy="30" r="70" fill="url(#rr-flood)"/>
+          <g fill="#fffbe6"><rect x="50" y="20" width="40" height="16" rx="2"/><rect x="550" y="20" width="40" height="16" rx="2"/></g>
+          <g opacity=".75"><g fill="#1d4ed8"><circle cx="30" cy="70" r="5"/><circle cx="120" cy="64" r="5"/><circle cx="260" cy="70" r="5"/><circle cx="400" cy="66" r="5"/><circle cx="510" cy="72" r="5"/><circle cx="80" cy="96" r="5"/><circle cx="330" cy="92" r="5"/><circle cx="600" cy="94" r="5"/></g><g fill="#facc15"><circle cx="70" cy="68" r="5"/><circle cx="200" cy="72" r="5"/><circle cx="460" cy="68" r="5"/><circle cx="150" cy="94" r="5"/><circle cx="430" cy="96" r="5"/><circle cx="560" cy="66" r="5"/></g><g fill="#e5e7eb"><circle cx="170" cy="66" r="5"/><circle cx="350" cy="70" r="5"/><circle cx="240" cy="96" r="5"/><circle cx="520" cy="96" r="5"/></g></g>
+          <rect x="0" y="112" width="640" height="18" fill="#0b1a3a"/><text x="70" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f5c542">BRIVO</text><text x="300" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#fff">DATA TALKS FC</text><text x="520" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f5c542">BRIVO</text>
+          <rect x="0" y="130" width="640" height="290" fill="url(#rr-pitch)"/>
+          <rect x="84" y="112" width="472" height="208" fill="#000" opacity=".25"/><rect x="84" y="112" width="472" height="208" fill="url(#rr-net)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 5"><circle cx="170" cy="160" r="30"/><circle cx="320" cy="160" r="30"/><circle cx="470" cy="160" r="30"/><circle cx="170" cy="225" r="30"/><circle cx="320" cy="225" r="30"/><circle cx="470" cy="225" r="30"/><circle cx="170" cy="290" r="30"/><circle cx="320" cy="290" r="30"/><circle cx="470" cy="290" r="30"/></g>
+          <g fill="none" stroke="#f8fafc" stroke-width="10"><path d="M80 324V108H560V324"/></g>
+          <circle cx="320" cy="225" r="46" fill="url(#rr-gold)"/>
+          <circle cx="320" cy="225" r="24" fill="#facc15"/><path d="M320 210l8 6-3 10h-10l-3-10z" fill="#a16207"/>
+          <circle cx="170" cy="160" r="24" fill="#f8fafc"/><path d="M170 146l8 6-3 10h-10l-3-10z" fill="#111827"/>
+          <circle cx="170" cy="160" r="36" fill="none" stroke="#38e1ff" stroke-width="4" opacity=".9"/>
+          <path d="M470 272l16 34h-32z" fill="#ef4444"/><rect x="460" y="306" width="20" height="5" fill="#ef4444"/><rect x="463" y="284" width="14" height="6" fill="#fff"/>
+          <text x="212" y="158" font-family="Poppins, sans-serif" font-weight="800" font-size="20" fill="#fde047">LIGHTNING!</text>
+          <text x="212" y="176" font-family="Poppins, sans-serif" font-weight="700" font-size="13" fill="#fff">184 ms · ×4 COMBO</text>
+          <line x1="0" y1="372" x2="640" y2="372" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        </svg></div>
+        <div class="card-body"><h3>Reaction Rush</h3><p>Hit targets across the goal before they vanish, timed to the millisecond.</p></div>
+      </a>
+      <a class="card" href="#beat-master">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d0b3d"/><stop offset="1" stop-color="#07040f"/></linearGradient>
             <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b14dff" stop-opacity=".55"/><stop offset="1" stop-color="#b14dff" stop-opacity="0"/></linearGradient>
@@ -123,175 +345,16 @@ footer{font-size:14px;color:var(--muted);border-top:2px solid color-mix(in srgb,
           <text x="320" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">BEAT MASTER</text>
           <text x="320" y="86" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#ffd23a">PERFECT ×4  ·  COMBO 32</text>
           <g id="crowd" fill="#05020c"></g>
-        </svg>
-        <span class="tap">▶ Tap to play</span>
-      </button>
-      <div class="label">
-        <div class="genre"><span class="chip live">Playable</span><span class="chip">Rhythm</span><span class="chip">One tap</span></div>
-        <h2 id="bm-title">Beat Master</h2>
-        <p>Tap when the closing ring meets the target, right on the beat. Chain hits for up to ×5 combo while the stage lights up and the crowd gets louder.</p>
-        <dl>
-          <dt>Modes</dt><dd>Song Challenge (30–60 s) and Endless with 3 lives and rising tempo</dd>
-          <dt>Music</dt><dd>Hall of the Mountain King, Ode to Joy and three original synth tracks</dd>
-          <dt>Branding</dt><dd>Venue logo, sponsor, colours, prizes and tracks set in the admin screen</dd>
-          <dt>Extras</dt><dd>Leaderboard, share card, challenge links, analytics</dd>
-          <dt>Plays on</dt><dd>Phone, tablet and desktop, with sound</dd>
-        </dl>
-        <div class="acts">
-          <button class="btn go" type="button" data-play="beat-master">▶ Play</button>
-          <button class="btn alt" type="button" data-play="beat-master" data-q="?admin=1">Branding admin</button>
-          <a class="btn alt" href="games/beat-master/index.html">Open on its own</a>
-        </div>
-      </div>
-    </article>
+        </svg></div>
+        <div class="card-body"><h3>Beat Master</h3><p>Tap on the beat as the rings close, and build a ×5 combo.</p></div>
+      </a>
+    </div>
   </section>
-
-  <section class="band wrap" aria-labelledby="mm-title">
-    <article class="cart" id="match-mania">
-      <button class="screen" type="button" data-play="match-mania" aria-label="Play Match Mania">
-        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="mm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a4a"/><stop offset="1" stop-color="#050a1c"/></linearGradient>
-            <linearGradient id="mm-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3e"/><stop offset="1" stop-color="#0c3a1d"/></linearGradient>
-            <linearGradient id="mm-flood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></linearGradient>
-          </defs>
-          <rect width="640" height="420" fill="url(#mm-sky)"/>
-          <polygon points="60,0 90,0 230,300 120,300" fill="url(#mm-flood)"/>
-          <polygon points="580,0 550,0 520,300 410,300" fill="url(#mm-flood)"/>
-          <rect x="0" y="330" width="640" height="90" fill="url(#mm-pitch)"/>
-          <rect x="170" y="118" width="300" height="12" rx="3" fill="#05020c"/>
-          <text x="320" y="128" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#ffc93c" letter-spacing="2">MATCHDAY CHALLENGE  ◆  POWERED BY PULSE</text>
-          <rect x="188" y="138" width="264" height="224" rx="16" fill="#0a1430" opacity=".9" stroke="#fff6d6" stroke-opacity=".15"/>
-          <rect x="207" y="157" width="26" height="26" rx="6" fill="#2f6bff"/><polygon points="260,155 275,182 245,182" fill="#39ffb6"/><circle cx="300" cy="170" r="14" fill="#ffc93c"/><polygon points="340,155 355,182 325,182" fill="#ff9f1c"/><circle cx="380" cy="170" r="14" fill="#ff5a4e"/><circle cx="420" cy="170" r="14" fill="#ff5a4e"/><rect x="207" y="197" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="260" cy="210" r="14" fill="#ffc93c"/><circle cx="300" cy="210" r="14" fill="#ffc93c"/><circle cx="340" cy="210" r="14" fill="#ffc93c"/><circle cx="380" cy="210" r="14" fill="#ff5a4e"/><rect x="407" y="197" width="26" height="26" rx="6" fill="#b14dff"/><polygon points="220,235 235,262 205,262" fill="#39ffb6"/><rect x="242" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="260" cy="250" r="14" fill="#ffc93c"/><rect x="282" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="300" cy="250" r="14" fill="#ffc93c"/><rect x="322" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="340" cy="250" r="14" fill="#ffc93c"/><rect x="367" y="237" width="26" height="26" rx="6" fill="#b14dff"/><polygon points="420,235 435,262 405,262" fill="#39ffb6"/><polygon points="220,275 235,302 205,302" fill="#39ffb6"/><rect x="247" y="277" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="300" cy="290" r="14" fill="#ffc93c"/><polygon points="340,275 355,302 325,302" fill="#39ffb6"/><rect x="367" y="277" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="420" cy="290" r="14" fill="#ffc93c"/><polygon points="220,315 235,342 205,342" fill="#ff9f1c"/><polygon points="260,315 275,342 245,342" fill="#39ffb6"/><polygon points="300,315 315,342 285,342" fill="#39ffb6"/><rect x="327" y="317" width="26" height="26" rx="6" fill="#2f6bff"/><rect x="367" y="317" width="26" height="26" rx="6" fill="#2f6bff"/><polygon points="420,315 435,342 405,342" fill="#39ffb6"/>
-          <text x="320" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">MATCH MANIA</text>
-          <text x="320" y="88" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#ffc93c">CASCADE ×3  ·  2,530 PTS</text>
-        </svg>
-        <span class="tap">▶ Tap to play</span>
-      </button>
-      <div class="label">
-        <div class="genre"><span class="chip live">Playable</span><span class="chip">Match-3</span><span class="chip">Swipe</span></div>
-        <h2 id="mm-title">Match Mania</h2>
-        <p>Swap neighbouring objects to line up three or more. Match four, five or a T shape for Line Blasts, Colour Blasts and Explosions, then chain them into cascades.</p>
-        <dl>
-          <dt>Modes</dt><dd>Time Attack, Move Challenge, Endless and a daily board that's the same for everyone</dd>
-          <dt>Themes</dt><dd>Stadium, concert, sponsor product and festival, each with its own arena and sounds</dd>
-          <dt>Branding</dt><dd>Upload your own objects, logo, sponsor, colours, scoring and demo rewards in the admin</dd>
-          <dt>Extras</dt><dd>Sponsor collection challenge, campaign objectives, leaderboards, share card, analytics</dd>
-          <dt>Plays on</dt><dd>Phone, tablet and desktop, with touch, mouse or keyboard</dd>
-        </dl>
-        <div class="acts">
-          <button class="btn go" type="button" data-play="match-mania">▶ Play</button>
-          <button class="btn alt" type="button" data-play="match-mania" data-q="?admin=1">Branding admin</button>
-          <a class="btn alt" href="games/match-mania/index.html">Open on its own</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="band wrap" aria-labelledby="tm-title">
-    <article class="cart" id="tower-master">
-      <button class="screen" type="button" data-play="tower-master" aria-label="Play Tower Master">
-        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="tm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a8a"/><stop offset=".45" stop-color="#141a3a"/><stop offset="1" stop-color="#120a10"/></linearGradient>
-            <linearGradient id="tm-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8102e" stop-opacity=".45"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></linearGradient>
-            <linearGradient id="tm-ped" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1410"/><stop offset=".35" stop-color="#4a3626"/><stop offset="1" stop-color="#140e0b"/></linearGradient>
-          </defs>
-          <rect width="640" height="420" fill="url(#tm-sky)"/>
-          <g fill="#fff" opacity=".7"><circle cx="70" cy="40" r="1.5"/><circle cx="150" cy="22" r="1"/><circle cx="520" cy="30" r="1.5"/><circle cx="590" cy="70" r="1"/><circle cx="450" cy="14" r="1"/></g>
-          <polygon points="80,120 100,120 220,420 90,420" fill="url(#tm-beam)"/>
-          <polygon points="560,120 540,120 470,420 360,420" fill="url(#tm-beam)"/>
-          <line x1="0" y1="232" x2="640" y2="232" stroke="#f5c542" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>
-          <text x="16" y="226" font-family="Poppins, sans-serif" font-weight="800" font-size="14" fill="#f5c542">5 ✓</text>
-          <rect x="0" y="-2" width="640" height="14" fill="#f5c542"/><g fill="#111"><polygon points="0,-2 12,-2 4,12 -8,12"/><polygon points="28,-2 40,-2 32,12 20,12"/><polygon points="56,-2 68,-2 60,12 48,12"/><polygon points="84,-2 96,-2 88,12 76,12"/><polygon points="112,-2 124,-2 116,12 104,12"/><polygon points="140,-2 152,-2 144,12 132,12"/><polygon points="168,-2 180,-2 172,12 160,12"/><polygon points="196,-2 208,-2 200,12 188,12"/><polygon points="224,-2 236,-2 228,12 216,12"/><polygon points="252,-2 264,-2 256,12 244,12"/><polygon points="280,-2 292,-2 284,12 272,12"/><polygon points="308,-2 320,-2 312,12 300,12"/><polygon points="336,-2 348,-2 340,12 328,12"/><polygon points="364,-2 376,-2 368,12 356,12"/><polygon points="392,-2 404,-2 396,12 384,12"/><polygon points="420,-2 432,-2 424,12 412,12"/><polygon points="448,-2 460,-2 452,12 440,12"/><polygon points="476,-2 488,-2 480,12 468,12"/><polygon points="504,-2 516,-2 508,12 496,12"/><polygon points="532,-2 544,-2 536,12 524,12"/><polygon points="560,-2 572,-2 564,12 552,12"/><polygon points="588,-2 600,-2 592,12 580,12"/><polygon points="616,-2 628,-2 620,12 608,12"/><polygon points="644,-2 656,-2 648,12 636,12"/></g>
-          <rect x="300" y="12" width="70" height="26" rx="5" fill="#1f2937"/><circle cx="362" cy="20" r="3" fill="#22c55e"/>
-          <line x1="332" y1="38" x2="332" y2="-0" stroke="#d1d5db" stroke-width="2"/><line x1="338" y1="38" x2="338" y2="0" stroke="#d1d5db" stroke-width="2"/>
-          <rect x="312" y="34" width="46" height="10" rx="3" fill="#374151"/>
-          <rect x="268" y="352" width="104" height="18" rx="3" fill="#cfcfd4"/>
-          <rect x="278" y="370" width="84" height="60" fill="url(#tm-ped)"/>
-          <g transform="translate(320 322) rotate(0)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c8102e"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(324 262) rotate(0)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c3c9d2"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#1d4ed8"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(317 202) rotate(1)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#1e3a8a"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(326 142) rotate(-1)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#15803d"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(330 82) rotate(2)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#d4a72c"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#111"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(335 22) rotate(3)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c8102e"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(341 -38) rotate(4)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c3c9d2"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#1d4ed8"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g>
-          <text x="472" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">TOWER</text>
-          <text x="472" y="124" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">MASTER</text>
-          <text x="472" y="150" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#f5c542">18 CANS  ·  PERFECT!</text>
-          <g fill="#030206"><circle cx="40" cy="392" r="9"/><rect x="30" y="400" width="20" height="30"/><circle cx="90" cy="388" r="9"/><rect x="80" y="396" width="20" height="30"/><rect x="96" y="356" width="5" height="36"/><circle cx="150" cy="394" r="9"/><rect x="140" y="402" width="20" height="30"/><circle cx="210" cy="390" r="9"/><rect x="200" y="398" width="20" height="30"/><circle cx="430" cy="392" r="9"/><rect x="420" y="400" width="20" height="30"/><circle cx="490" cy="388" r="9"/><rect x="480" y="396" width="20" height="30"/><rect x="497" y="352" width="5" height="38"/><circle cx="550" cy="394" r="9"/><rect x="540" y="402" width="20" height="30"/><circle cx="605" cy="390" r="9"/><rect x="595" y="398" width="20" height="30"/></g>
-        </svg>
-        <span class="tap">▶ Tap to play</span>
-      </button>
-      <div class="label">
-        <div class="genre"><span class="chip live">Playable</span><span class="chip">Physics stacking</span><span class="chip">One tap</span></div>
-        <h2 id="tm-title">Tower Master</h2>
-        <p>Drop products from a swinging crane and stack them as high as you can. Every can is a real physics object, so the tower leans, wobbles, recovers and sometimes comes crashing down.</p>
-        <dl>
-          <dt>Modes</dt><dd>Classic Tower, Speed Stack (60 s), Variety Tower with mixed shapes, and a daily tower that's the same for everyone</dd>
-          <dt>Themes</dt><dd>Beverage cans, sports club merch, music gear and retail products, climbing from the venue floor into space</dd>
-          <dt>Branding</dt><dd>Upload your own products with weight, grip and collision shape, plus logo, sponsor placements and demo rewards in the admin</dd>
-          <dt>Extras</dt><dd>Balance meter, height milestones, leaderboards, share card with your tower, challenge links, analytics</dd>
-          <dt>Plays on</dt><dd>Phone, tablet and desktop, with tap or Space</dd>
-        </dl>
-        <div class="acts">
-          <button class="btn go" type="button" data-play="tower-master">▶ Play</button>
-          <button class="btn alt" type="button" data-play="tower-master" data-q="?admin=1">Branding admin</button>
-          <a class="btn alt" href="games/tower-master/index.html">Open on its own</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="band wrap" aria-labelledby="rr-title">
-    <article class="cart" id="reaction-rush">
-      <button class="screen" type="button" data-play="reaction-rush" aria-label="Play Reaction Rush">
-        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="rr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050913"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>
-            <linearGradient id="rr-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145a2a"/><stop offset="1" stop-color="#1f7a3a"/></linearGradient>
-            <radialGradient id="rr-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
-            <radialGradient id="rr-gold"><stop offset="0" stop-color="#facc15" stop-opacity=".7"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient>
-            <pattern id="rr-net" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/></pattern>
-          </defs>
-          <rect width="640" height="420" fill="url(#rr-sky)"/>
-          <circle cx="70" cy="30" r="70" fill="url(#rr-flood)"/><circle cx="570" cy="30" r="70" fill="url(#rr-flood)"/>
-          <g fill="#fffbe6"><rect x="50" y="20" width="40" height="16" rx="2"/><rect x="550" y="20" width="40" height="16" rx="2"/></g>
-          <g opacity=".75"><g fill="#1d4ed8"><circle cx="30" cy="70" r="5"/><circle cx="120" cy="64" r="5"/><circle cx="260" cy="70" r="5"/><circle cx="400" cy="66" r="5"/><circle cx="510" cy="72" r="5"/><circle cx="80" cy="96" r="5"/><circle cx="330" cy="92" r="5"/><circle cx="600" cy="94" r="5"/></g><g fill="#facc15"><circle cx="70" cy="68" r="5"/><circle cx="200" cy="72" r="5"/><circle cx="460" cy="68" r="5"/><circle cx="150" cy="94" r="5"/><circle cx="430" cy="96" r="5"/><circle cx="560" cy="66" r="5"/></g><g fill="#e5e7eb"><circle cx="170" cy="66" r="5"/><circle cx="350" cy="70" r="5"/><circle cx="240" cy="96" r="5"/><circle cx="520" cy="96" r="5"/></g></g>
-          <rect x="0" y="112" width="640" height="18" fill="#0b1a3a"/><text x="70" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f5c542">BRIVO</text><text x="300" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#fff">DATA TALKS FC</text><text x="520" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f5c542">BRIVO</text>
-          <rect x="0" y="130" width="640" height="290" fill="url(#rr-pitch)"/>
-          <rect x="84" y="112" width="472" height="208" fill="#000" opacity=".25"/><rect x="84" y="112" width="472" height="208" fill="url(#rr-net)"/>
-          <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 5"><circle cx="170" cy="160" r="30"/><circle cx="320" cy="160" r="30"/><circle cx="470" cy="160" r="30"/><circle cx="170" cy="225" r="30"/><circle cx="320" cy="225" r="30"/><circle cx="470" cy="225" r="30"/><circle cx="170" cy="290" r="30"/><circle cx="320" cy="290" r="30"/><circle cx="470" cy="290" r="30"/></g>
-          <g fill="none" stroke="#f8fafc" stroke-width="10"><path d="M80 324V108H560V324"/></g>
-          <circle cx="320" cy="225" r="46" fill="url(#rr-gold)"/>
-          <circle cx="320" cy="225" r="24" fill="#facc15"/><path d="M320 210l8 6-3 10h-10l-3-10z" fill="#a16207"/>
-          <circle cx="170" cy="160" r="24" fill="#f8fafc"/><path d="M170 146l8 6-3 10h-10l-3-10z" fill="#111827"/>
-          <circle cx="170" cy="160" r="36" fill="none" stroke="#38e1ff" stroke-width="4" opacity=".9"/>
-          <path d="M470 272l16 34h-32z" fill="#ef4444"/><rect x="460" y="306" width="20" height="5" fill="#ef4444"/><rect x="463" y="284" width="14" height="6" fill="#fff"/>
-          <text x="212" y="158" font-family="Poppins, sans-serif" font-weight="800" font-size="20" fill="#fde047">LIGHTNING!</text>
-          <text x="212" y="176" font-family="Poppins, sans-serif" font-weight="700" font-size="13" fill="#fff">184 ms · ×4 COMBO</text>
-          <line x1="0" y1="372" x2="640" y2="372" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
-        </svg>
-        <span class="tap">▶ Tap to play</span>
-      </button>
-      <div class="label">
-        <div class="genre"><span class="chip live">Playable</span><span class="chip">Reflex arcade</span><span class="chip">Tap targets</span></div>
-        <h2 id="rr-title">Reaction Rush</h2>
-        <p>Targets pop up across the goal and you hit them before they vanish. Every reaction is timed to the millisecond from the frame it appears. Speed earns bonuses, streaks build a ×5 multiplier, golden balls pay extra, and the red cone costs you.</p>
-        <dl>
-          <dt>Modes</dt><dd>Time Attack (15–90 s), Survival with three lives, a 20-target Reflex Test, a 15-second Flash Challenge and a daily seeded challenge</dd>
-          <dt>Themes</dt><dd>Football goal, ice-hockey net, basketball floor pads, handball goal, a multi-sport reaction wall and a concert stage with music</dd>
-          <dt>Branding</dt><dd>Your own targets, logos, colours and field layout (grids or drag-and-drop zones), sponsor placements, a collection objective and demo rewards</dd>
-          <dt>Extras</dt><dd>Reaction chart and zone heatmap, ratings, fictional athlete benchmarks, leaderboards per mode, share card and challenge links, analytics</dd>
-          <dt>Plays on</dt><dd>Phone first, also tablet and desktop</dd>
-        </dl>
-        <div class="acts">
-          <button class="btn go" type="button" data-play="reaction-rush">▶ Play</button>
-          <button class="btn alt" type="button" data-play="reaction-rush" data-q="?admin=1">Branding admin</button>
-          <a class="btn alt" href="games/reaction-rush/index.html">Open on its own</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="band wrap" aria-labelledby="cp-title">
-    <article class="cart" id="crowd-power">
-      <button class="screen" type="button" data-play="crowd-power" aria-label="Play the Crowd Power demo">
-        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <section class="band wrap cat" id="cat-live" aria-labelledby="h-live">
+    <div class="cat-head"><h2 id="h-live">Live venue games</h2><p>Played together in the room: phones in the crowd, one big screen.</p><span class="n">1 game</span></div>
+    <div class="grid">
+      <a class="card" href="#crowd-power">
+        <div class="art"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="cp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0624"/><stop offset="1" stop-color="#34248a"/></linearGradient>
             <linearGradient id="cp-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3e"/><stop offset="1" stop-color="#2b9a50"/></linearGradient>
@@ -314,126 +377,45 @@ footer{font-size:14px;color:var(--muted);border-top:2px solid color-mix(in srgb,
           <text x="320" y="84" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff">FULL POWER</text>
           <text x="320" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#ffd166">APPROACHING</text>
           <g transform="translate(200 296)"><rect width="76" height="112" rx="14" fill="#140c38" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="38" cy="62" r="24" fill="#f35625"/><path d="M41 48L30 66H38L35 78L46 60H38Z" fill="#1f1451"/></g>
-        </svg>
-        <span class="tap">▶ Tap to try the demo</span>
-      </button>
-      <div class="label">
-        <div class="genre"><span class="chip live">Playable demo</span><span class="chip">Live multiplayer</span><span class="chip">Big screen + phones</span></div>
-        <h2 id="cp-title">Crowd Power</h2>
-        <p>The whole venue taps on their phones to power up the big screen together. Fans scan a QR code, with no app and no sign-up. Their taps fill one shared meter, and every milestone lights up more of the stadium until the target is hit and the celebration starts.</p>
-        <dl>
-          <dt>Interfaces</dt><dd>Phone controller, a 16:9 big-screen presentation and an operator console, all on one real-time server</dd>
-          <dt>Scenarios</dt><dd>Stadium lights, concert stage, a mascot that scores, fireworks, a sponsor product that fills up and an image reveal</dd>
-          <dt>Modes</dt><dd>Collective goal, Battle of the Stands and Crowd vs Player, played by tapping, rhythm, charge-and-release or swiping</dd>
-          <dt>Operator</dt><dd>Round control, live monitoring, a simulated crowd, white-label editor, sponsor placements, demo rewards and analytics</dd>
-          <dt>This demo</dt><dd>Runs the server inside the page with a simulated crowd. For real phones, the Node app runs on the venue network.</dd>
-        </dl>
-        <div class="acts">
-          <button class="btn go" type="button" data-play="crowd-power">▶ Try the demo</button>
-          <a class="btn alt" href="games/crowd-power/index.html">Open on its own</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="band wrap" aria-labelledby="sa-title">
-    <article class="cart" id="sports-arcade">
-      <button class="screen" type="button" data-play="sports-arcade" aria-label="Play the Sports Arcade Collection">
-        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sa-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0b2e"/><stop offset="1" stop-color="#2c1f6e"/></linearGradient>
-            <linearGradient id="sa-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f4a"/><stop offset="1" stop-color="#1f6b37"/></linearGradient>
-            <radialGradient id="sa-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
-            <radialGradient id="sa-ball" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9c4dd"/></radialGradient>
-          </defs>
-          <rect width="640" height="420" fill="url(#sa-sky)"/>
-          <circle cx="70" cy="40" r="80" fill="url(#sa-flood)"/><circle cx="570" cy="40" r="80" fill="url(#sa-flood)"/>
-          <g fill="#fffbe6"><rect x="46" y="30" width="48" height="18" rx="3"/><rect x="546" y="30" width="48" height="18" rx="3"/></g>
-          <rect x="0" y="96" width="640" height="78" fill="#241a55"/>
-          <g opacity=".85"><g fill="#f35625"><circle cx="30" cy="120" r="5"/><circle cx="110" cy="138" r="5"/><circle cx="230" cy="122" r="5"/><circle cx="350" cy="140" r="5"/><circle cx="470" cy="124" r="5"/><circle cx="590" cy="138" r="5"/></g><g fill="#ffd166"><circle cx="70" cy="140" r="5"/><circle cx="170" cy="120" r="5"/><circle cx="290" cy="138" r="5"/><circle cx="410" cy="120" r="5"/><circle cx="530" cy="140" r="5"/></g><g fill="#e7e3f5"><circle cx="140" cy="156" r="5"/><circle cx="260" cy="158" r="5"/><circle cx="380" cy="156" r="5"/><circle cx="500" cy="158" r="5"/></g></g>
-          <rect x="0" y="174" width="640" height="20" fill="#140c38"/>
-          <text x="40" y="188" font-family="Poppins, sans-serif" font-weight="800" font-size="11" fill="#ffd166">BRIVO COLA</text><text x="268" y="188" font-family="Poppins, sans-serif" font-weight="800" font-size="11" fill="#fff">DATA TALKS FC</text><text x="500" y="188" font-family="Poppins, sans-serif" font-weight="800" font-size="11" fill="#ffd166">BRIVO COLA</text>
-          <rect x="0" y="194" width="640" height="226" fill="url(#sa-grass)"/>
-          <g fill="#ffffff" opacity=".06"><rect x="0" y="194" width="640" height="28"/><rect x="0" y="250" width="640" height="34"/><rect x="0" y="318" width="640" height="40"/></g>
-          <g fill="none" stroke="#f8fafc" stroke-width="7" stroke-linejoin="round"><path d="M200 262V150H440V262"/></g>
-          <path d="M206 156H434V262H206Z" fill="#ffffff" opacity=".07"/>
-          <circle cx="404" cy="176" r="20" fill="none" stroke="#ffd166" stroke-width="4"/><circle cx="404" cy="176" r="30" fill="none" stroke="#ffd166" stroke-width="2" opacity=".5"/>
-          <g transform="translate(270 200)"><ellipse cx="22" cy="64" rx="34" ry="6" fill="#000" opacity=".2"/><rect x="6" y="10" width="32" height="36" rx="10" fill="#2f7bff"/><circle cx="22" cy="4" r="9" fill="#e7b48f"/><rect x="-14" y="16" width="26" height="9" rx="4" fill="#2f7bff" transform="rotate(-25 -1 20)"/><rect x="30" y="14" width="26" height="9" rx="4" fill="#2f7bff" transform="rotate(30 43 18)"/><rect x="8" y="44" width="12" height="20" rx="4" fill="#1f1451"/><rect x="24" y="44" width="12" height="20" rx="4" fill="#1f1451"/></g>
-          <path d="M320 372 Q 360 260 400 182" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".7"/>
-          <ellipse cx="320" cy="392" rx="22" ry="6" fill="#000" opacity=".25"/>
-          <circle cx="320" cy="372" r="18" fill="url(#sa-ball)"/><path d="M320 362l7 5-3 8h-8l-3-8z" fill="#1f1451"/>
-          <g font-family="Poppins, sans-serif" font-weight="800" font-size="12" fill="#1f1451"><rect x="20" y="380" width="74" height="26" rx="13" fill="#ffd166"/><text x="57" y="397" text-anchor="middle">5 SPORTS</text></g>
-        </svg>
-        <span class="tap">▶ Tap to play</span>
-      </button>
-      <div class="label">
-        <div class="genre"><span class="chip live">Playable</span><span class="chip">5 games</span><span class="chip">One finger</span></div>
-        <h2 id="sa-title">Sports Arcade Collection</h2>
-        <p>Five sports, one iconic skill each, all played with one finger in portrait. Shoot a penalty past the keeper, swish a jump shot, fire a slapshot, keep a squash rally alive and kick a conversion into the wind. Every game shares one illustrated look and one branding system.</p>
-        <dl>
-          <dt>Games</dt><dd>Penalty Pro (football), Hoop Rush (basketball), Slapshot (ice hockey), Front Wall (squash) and Conversion (rugby), each on its own URL</dd>
-          <dt>Modes</dt><dd>Arcade (play until three misses), a 30-second Event Challenge, a seeded daily challenge and challenge-a-friend links</dd>
-          <dt>Branding</dt><dd>One admin for club and sponsor logos, colours, kits, balls, boards, surfaces, scoring, rewards, campaign and language, with live previews and JSON import/export</dd>
-          <dt>Live events</dt><dd>Campaign IDs, fixed seeds, host-triggered start, shared countdowns, structured score submissions, a 16:9 leaderboard and results output</dd>
-          <dt>Plays on</dt><dd>Phone first, also tablet and desktop</dd>
-        </dl>
-        <div class="acts">
-          <button class="btn go" type="button" data-play="sports-arcade">▶ Play</button>
-          <button class="btn alt" type="button" data-play="sports-arcade-admin">Branding admin</button>
-          <a class="btn alt" href="games/sports-arcade/index.html">Open on its own</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="band wrap" aria-labelledby="shelf-title">
-    <div class="shelf-head"><h2 id="shelf-title">The shelf</h2><p>New formats land here as they're built.</p></div>
-    <div class="shelf">
-      <button class="slot" type="button" data-play="beat-master">
-        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#12082a"/><polygon points="30,0 44,0 80,90 50,90" fill="#b14dff" opacity=".3"/><polygon points="130,0 116,0 110,90 80,90" fill="#38e1ff" opacity=".25"/><circle cx="80" cy="56" r="34" fill="none" stroke="#b14dff" stroke-width="3" opacity=".7"/><circle cx="80" cy="56" r="20" fill="none" stroke="#38e1ff" stroke-width="5"/><circle cx="80" cy="56" r="6" fill="#38e1ff"/><rect y="96" width="160" height="24" fill="#05020c"/></svg></div>
-        <h3>Beat Master</h3><small>Rhythm · playable now</small>
-      </button>
-      <button class="slot" type="button" data-play="match-mania">
-        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#0b1a4a"/><rect y="96" width="160" height="24" fill="#1f7a3e"/><rect x="38" y="14" width="84" height="84" rx="10" fill="#0a1430"/><circle cx="56" cy="32" r="9" fill="#ffc93c"/><circle cx="80" cy="32" r="9" fill="#ffc93c"/><circle cx="104" cy="32" r="9" fill="#ffc93c"/><rect x="47" y="47" width="18" height="18" rx="4" fill="#2f6bff"/><polygon points="80,46 90,64 70,64" fill="#39ffb6"/><rect x="95" y="47" width="18" height="18" rx="4" fill="#ff5a4e"/><polygon points="56,70 66,88 46,88" fill="#b14dff"/><circle cx="80" cy="80" r="9" fill="#2f6bff"/><rect x="95" y="71" width="18" height="18" rx="4" fill="#39ffb6"/></svg></div>
-        <h3>Match Mania</h3><small>Match-3 · playable now</small>
-      </button>
-      <button class="slot" type="button" data-play="tower-master">
-        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#141a3a"/><rect y="0" width="160" height="5" fill="#f5c542"/><rect x="54" y="98" width="52" height="8" rx="2" fill="#cfcfd4"/><rect x="60" y="106" width="40" height="14" fill="#3a2a1e"/><rect x="70" y="74" width="20" height="24" rx="3" fill="#c8102e"/><rect x="72" y="50" width="20" height="24" rx="3" fill="#c3c9d2"/><rect x="71" y="26" width="20" height="24" rx="3" fill="#d4a72c" transform="rotate(4 81 38)"/><rect x="76" y="5" width="12" height="12" rx="2" fill="#1f2937"/><rect x="74" y="15" width="16" height="6" rx="2" fill="#374151"/></svg></div>
-        <h3>Tower Master</h3><small>Physics stacking · playable now</small>
-      </button>
-      <button class="slot" type="button" data-play="reaction-rush">
-        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#0d1a33"/><rect y="70" width="160" height="50" fill="#1f7a3a"/><rect x="22" y="24" width="116" height="62" fill="#000" opacity=".3"/><path d="M20 88V22H140V88" fill="none" stroke="#f8fafc" stroke-width="4"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 3"><circle cx="50" cy="40" r="10"/><circle cx="80" cy="40" r="10"/><circle cx="110" cy="40" r="10"/><circle cx="50" cy="68" r="10"/><circle cx="110" cy="68" r="10"/></g><circle cx="80" cy="68" r="11" fill="#facc15"/><circle cx="50" cy="40" r="9" fill="#f8fafc"/><circle cx="50" cy="40" r="14" fill="none" stroke="#38e1ff" stroke-width="2"/><path d="M110 58l7 15h-14z" fill="#ef4444"/></svg></div>
-        <h3>Reaction Rush</h3><small>Reflex arcade · playable now</small>
-      </button>
-      <button class="slot" type="button" data-play="crowd-power">
-        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#1f1451"/><polygon points="40,70 48,70 70,0 50,0" fill="#f35625" opacity=".4"/><polygon points="112,70 120,70 110,0 90,0" fill="#ffd166" opacity=".35"/><path d="M6 86Q80 36 154 86V92H6Z" fill="#2a1d66"/><g fill="#f35625"><circle cx="30" cy="78" r="3"/><circle cx="60" cy="64" r="3"/><circle cx="100" cy="64" r="3"/><circle cx="130" cy="78" r="3"/></g><g fill="#ffd166"><circle cx="45" cy="70" r="3"/><circle cx="80" cy="60" r="3"/><circle cx="115" cy="70" r="3"/></g><rect y="92" width="160" height="28" fill="#1f7a3e"/><circle cx="80" cy="34" r="18" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5"/><circle cx="80" cy="34" r="18" fill="none" stroke="#f35625" stroke-width="5" stroke-dasharray="85 113" transform="rotate(-90 80 34)"/></svg></div>
-        <h3>Crowd Power</h3><small>Live multiplayer · demo</small>
-      </button>
-      <button class="slot" type="button" data-play="sports-arcade">
-        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#1f1451"/><rect y="30" width="160" height="22" fill="#2a1d66"/><g fill="#f35625"><circle cx="16" cy="40" r="3"/><circle cx="56" cy="44" r="3"/><circle cx="96" cy="40" r="3"/><circle cx="136" cy="44" r="3"/></g><g fill="#ffd166"><circle cx="36" cy="44" r="3"/><circle cx="76" cy="40" r="3"/><circle cx="116" cy="44" r="3"/></g><rect y="52" width="160" height="68" fill="#2f8f4a"/><path d="M50 82V42H110V82" fill="none" stroke="#fff" stroke-width="4"/><circle cx="100" cy="52" r="6" fill="none" stroke="#ffd166" stroke-width="2.5"/><circle cx="80" cy="104" r="8" fill="#fff"/><path d="M80 98l3 2-1 4h-4l-1-4z" fill="#1f1451"/></svg></div>
-        <h3>Sports Arcade</h3><small>5 sports games · playable now</small>
-      </button>
+        </svg></div>
+        <div class="card-body"><h3>Crowd Power</h3><p>The whole crowd taps their phones to power up the big screen together.</p></div>
+      </a>
     </div>
   </section>
 
-  <section class="band wrap notes" aria-label="What every format shares">
-    <div><h3>Branded in minutes</h3><p>Each format takes a venue's or sponsor's logo, colours and prizes from one settings file, with no code changes.</p></div>
-    <div><h3>Short sessions</h3><p>Built for a minute of play at a gig, in a queue or on a second screen, then a score worth sharing.</p></div>
+  <section class="band wrap notes" aria-label="What every game shares">
+    <div><h3>Branded in minutes</h3><p>Each game takes a club's or sponsor's logo, colours and prizes from its admin screen, with no code changes.</p></div>
+    <div><h3>Short sessions</h3><p>Built for a minute of play at a match, in a queue or on a second screen, then a score worth sharing.</p></div>
     <div><h3>Runs in the browser</h3><p>No app to install. Open a link or scan a code and play on any phone.</p></div>
   </section>
 
-  <footer class="band wrap">Prototype builds for demos. Classic tunes in Beat Master are public-domain compositions arranged and synthesised in the browser.</footer>
+  <footer class="band wrap">Prototype builds for demos. Data Talks FC is a demo team; Brivo Cola and the other sponsors are invented. Rewards are demo rewards and nothing is fulfilled. Classic tunes in Beat Master are public-domain compositions arranged and synthesised in the browser.</footer>
 </main>
 
-<div id="play" role="dialog" aria-modal="true" aria-labelledby="play-name">
-  <header><span id="play-name">Beat Master</span><button class="close" type="button" id="close">Close ✕</button></header>
-  <iframe id="frame" title="Game" allow="autoplay; fullscreen"></iframe>
-</div>
+<main id="game" hidden>
+  <div class="band wrap">
+    <a class="back" href="#">← All games</a>
+    <div class="land" id="land">
+      <div class="l-head">
+        <div class="kicker"><a class="chip cat" id="g-cat" href="#"></a><span class="chip" id="g-kicker"></span></div>
+        <h1 id="g-name" tabindex="-1"></h1>
+        <p class="lead" id="g-tagline"></p>
+      </div>
+      <div class="stage"><div class="device"><iframe id="g-frame" title="Game" allow="autoplay; fullscreen"></iframe></div></div>
+      <div class="l-body">
+        <p class="about" id="g-about"></p>
+        <div class="how"><b>How to play</b><span id="g-how"></span></div>
+        <dl id="g-facts"></dl>
+        <div class="acts" id="g-links"></div>
+      </div>
+    </div>
+    <div class="more"><h2 id="g-more-h"></h2><nav class="jump" id="g-more"></nav></div>
+  </div>
+</main>
 
 <script>
 {
   const NS = 'http://www.w3.org/2000/svg';
-  const games = { 'beat-master': { name: 'Beat Master', src: 'games/beat-master/index.html' }, 'match-mania': { name: 'Match Mania', src: 'games/match-mania/index.html' }, 'tower-master': { name: 'Tower Master', src: 'games/tower-master/index.html' }, 'reaction-rush': { name: 'Reaction Rush', src: 'games/reaction-rush/index.html' }, 'crowd-power': { name: 'Crowd Power', src: 'games/crowd-power/index.html' }, 'sports-arcade': { name: 'Sports Arcade', src: 'games/sports-arcade/index.html' }, 'sports-arcade-admin': { name: 'Sports Arcade · admin', src: 'games/sports-arcade/admin/index.html' } };
   let seed = 7;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
@@ -461,37 +443,54 @@ footer{font-size:14px;color:var(--muted);border-top:2px solid color-mix(in srgb,
     }
   }
 
-  const play = document.getElementById('play');
-  const frame = document.getElementById('frame');
-  const name = document.getElementById('play-name');
-  const closeBtn = document.getElementById('close');
-  let opener = null;
+  
+  const GAMES = {"tower-master": {"cat": "prize", "name": "Tower Master", "kicker": "Physics stacking", "tagline": "Stack branded products from a swinging crane and unlock rewards as your tower climbs.", "about": "Every can, bottle and box is a real physics object, so the tower leans, wobbles, recovers and sometimes comes crashing down. The campaign sets the prizes: players unlock rewards at height and stack milestones, and a weekly target enters them into a sponsor draw. Every reward in this demo is clearly marked as a demo and nothing is fulfilled.", "howto": "Tap to drop the product when it is over the tower. Keep the stack balanced and build as high as you can.", "facts": [["Prizes", "Rewards unlock by objects stacked, height reached or objects of one product, for example 15% off merch at 10 cans and a free cap at 20"], ["Modes", "Classic Tower, Speed Stack (60 s), Variety Tower with mixed shapes, and a daily tower that's the same for everyone"], ["Themes", "Beverage cans, sports club merch, music gear and retail products, climbing from the venue floor into space"], ["Branding", "Upload your own products with weight, grip and collision shape, plus logo, sponsor placements and rewards"], ["Plays on", "Phone, tablet and desktop, with tap or Space"]], "src": "games/tower-master/index.html", "frame": "phone", "links": [["Play full screen", "games/tower-master/index.html"], ["Branding admin", "games/tower-master/index.html?admin=1"]], "catName": "Prize games"}, "match-mania": {"cat": "prize", "name": "Match Mania", "kicker": "Match-3", "tagline": "Match three, build combos and collect sponsor products to unlock a half-time offer.", "about": "Swap neighbouring objects to line up three or more. Match four, five or a T shape for Line Blasts, Colour Blasts and Explosions, then chain them into cascades. A sponsor collection runs alongside the score: match enough of the sponsor's product and the offer unlocks on the results screen.", "howto": "Swipe or tap two neighbouring objects to swap them. Line up three or more of the same to clear them.", "facts": [["Prizes", "Sponsor collection challenge, campaign objectives and demo rewards with codes"], ["Modes", "Time Attack, Move Challenge, Endless and a daily board that's the same for everyone"], ["Themes", "Stadium, concert, sponsor product and festival, each with its own arena and sounds"], ["Branding", "Upload your own objects, logo, sponsor, colours and scoring in the admin"], ["Plays on", "Phone, tablet and desktop, with touch, mouse or keyboard"]], "src": "games/match-mania/index.html", "frame": "phone", "links": [["Play full screen", "games/match-mania/index.html"], ["Branding admin", "games/match-mania/index.html?admin=1"]], "catName": "Prize games"}, "penalty-pro": {"cat": "arcade", "name": "Penalty Pro", "kicker": "Football · Sports Arcade", "tagline": "Swipe to shoot and bend the ball past the keeper.", "about": "Step up to the spot and beat the keeper. The speed of your swipe sets the power and a curved swipe bends the shot, so you can aim for the corners the keeper can't reach. Corners score extra, streaks build a combo multiplier, and the keeper gets harder to beat as the round goes on.", "howto": "Swipe from the ball towards the goal. Curve your swipe to bend the shot.", "facts": [["Modes", "Arcade (play until three misses), a 30-second Event Challenge, a daily challenge that's the same for everyone, and challenge-a-friend links"], ["Leaderboard", "Separate boards per mode, a personal best, a share card and your rank on the results screen. Sample entries are labelled Fictional."], ["Branding", "One admin for all five sports games: club and sponsor logos, colours, kits, equipment, ad boards, pitch branding, scoring, rewards and language"], ["Live events", "Campaign IDs, fixed seeds, a host-triggered start with a shared countdown, and a 16:9 big-screen leaderboard"], ["Plays on", "Phone first, in portrait. Also tablet and desktop."]], "src": "games/sports-arcade/football/index.html", "frame": "phone", "links": [["Play full screen", "games/sports-arcade/football/index.html"], ["Big-screen leaderboard", "games/sports-arcade/football/index.html?view=leaderboard"], ["Branding admin", "games/sports-arcade/admin/index.html"]], "catName": "Arcade games"}, "hoop-rush": {"cat": "arcade", "name": "Hoop Rush", "kicker": "Basketball · Sports Arcade", "tagline": "Flick the ball into the hoop; nothing but net scores extra.", "about": "Flick the ball and watch it arc in, rattle around the rim or bank off the glass. A clean swish scores extra and gold money balls count double. Keep a streak going and you move further out while the hoop starts to slide.", "howto": "Flick the ball up towards the hoop. A faster flick sends it further.", "facts": [["Modes", "Arcade (play until three misses), a 30-second Event Challenge, a daily challenge that's the same for everyone, and challenge-a-friend links"], ["Leaderboard", "Separate boards per mode, a personal best, a share card and your rank on the results screen. Sample entries are labelled Fictional."], ["Branding", "One admin for all five sports games: club and sponsor logos, colours, kits, equipment, ad boards, pitch branding, scoring, rewards and language"], ["Live events", "Campaign IDs, fixed seeds, a host-triggered start with a shared countdown, and a 16:9 big-screen leaderboard"], ["Plays on", "Phone first, in portrait. Also tablet and desktop."]], "src": "games/sports-arcade/basketball/index.html", "frame": "phone", "links": [["Play full screen", "games/sports-arcade/basketball/index.html"], ["Big-screen leaderboard", "games/sports-arcade/basketball/index.html?view=leaderboard"], ["Branding admin", "games/sports-arcade/admin/index.html"]], "catName": "Arcade games"}, "slapshot": {"cat": "arcade", "name": "Slapshot", "kicker": "Ice hockey · Sports Arcade", "tagline": "Pull back and fire the puck past the goalie.", "about": "Pull back from the puck like a slingshot and let go to fire. The further you pull, the harder the shot. Find the gaps the goalie leaves open; the corners pay more, and the goalie gets quicker as your streak grows.", "howto": "Drag back from the puck, aim, and release to shoot.", "facts": [["Modes", "Arcade (play until three misses), a 30-second Event Challenge, a daily challenge that's the same for everyone, and challenge-a-friend links"], ["Leaderboard", "Separate boards per mode, a personal best, a share card and your rank on the results screen. Sample entries are labelled Fictional."], ["Branding", "One admin for all five sports games: club and sponsor logos, colours, kits, equipment, ad boards, pitch branding, scoring, rewards and language"], ["Live events", "Campaign IDs, fixed seeds, a host-triggered start with a shared countdown, and a 16:9 big-screen leaderboard"], ["Plays on", "Phone first, in portrait. Also tablet and desktop."]], "src": "games/sports-arcade/hockey/index.html", "frame": "phone", "links": [["Play full screen", "games/sports-arcade/hockey/index.html"], ["Big-screen leaderboard", "games/sports-arcade/hockey/index.html?view=leaderboard"], ["Branding admin", "games/sports-arcade/admin/index.html"]], "catName": "Arcade games"}, "front-wall": {"cat": "arcade", "name": "Front Wall", "kicker": "Squash · Sports Arcade", "tagline": "Slide to reach the ball, keep the rally alive and hit the glowing targets.", "about": "Move your player across the court and the swing happens on its own. Every return keeps the rally going, and hitting the glowing targets on the front wall earns bonus points. The longer the rally, the faster it gets.", "howto": "Drag left and right to reach the ball. Your player swings automatically.", "facts": [["Modes", "Arcade (play until three misses), a 30-second Event Challenge, a daily challenge that's the same for everyone, and challenge-a-friend links"], ["Leaderboard", "Separate boards per mode, a personal best, a share card and your rank on the results screen. Sample entries are labelled Fictional."], ["Branding", "One admin for all five sports games: club and sponsor logos, colours, kits, equipment, ad boards, pitch branding, scoring, rewards and language"], ["Live events", "Campaign IDs, fixed seeds, a host-triggered start with a shared countdown, and a 16:9 big-screen leaderboard"], ["Plays on", "Phone first, in portrait. Also tablet and desktop."]], "src": "games/sports-arcade/squash/index.html", "frame": "phone", "links": [["Play full screen", "games/sports-arcade/squash/index.html"], ["Big-screen leaderboard", "games/sports-arcade/squash/index.html?view=leaderboard"], ["Branding admin", "games/sports-arcade/admin/index.html"]], "catName": "Arcade games"}, "conversion": {"cat": "arcade", "name": "Conversion", "kicker": "Rugby · Sports Arcade", "tagline": "Hold to charge, release to kick, and allow for the wind.", "about": "Line up the conversion and kick it between the posts. Hold to build power and let go at the right moment. Check the wind flag before every kick: a crosswind pushes the ball off line, so aim off to bring it back.", "howto": "Hold to charge the kick, release to kick. Watch the wind.", "facts": [["Modes", "Arcade (play until three misses), a 30-second Event Challenge, a daily challenge that's the same for everyone, and challenge-a-friend links"], ["Leaderboard", "Separate boards per mode, a personal best, a share card and your rank on the results screen. Sample entries are labelled Fictional."], ["Branding", "One admin for all five sports games: club and sponsor logos, colours, kits, equipment, ad boards, pitch branding, scoring, rewards and language"], ["Live events", "Campaign IDs, fixed seeds, a host-triggered start with a shared countdown, and a 16:9 big-screen leaderboard"], ["Plays on", "Phone first, in portrait. Also tablet and desktop."]], "src": "games/sports-arcade/rugby/index.html", "frame": "phone", "links": [["Play full screen", "games/sports-arcade/rugby/index.html"], ["Big-screen leaderboard", "games/sports-arcade/rugby/index.html?view=leaderboard"], ["Branding admin", "games/sports-arcade/admin/index.html"]], "catName": "Arcade games"}, "reaction-rush": {"cat": "arcade", "name": "Reaction Rush", "kicker": "Reflex arcade", "tagline": "Hit targets across the goal before they vanish, timed to the millisecond.", "about": "Targets pop up across the goal and you hit them before they disappear. Every reaction is timed to the millisecond from the frame it appears. Speed earns bonuses, streaks build a ×5 multiplier, golden balls pay extra and the red cone costs you. The results show a reaction chart, a zone heatmap and how you compare with fictional athlete benchmarks.", "howto": "Tap each target as fast as you can. Avoid the red cone.", "facts": [["Modes", "Time Attack (15–90 s), Survival with three lives, a 20-target Reflex Test, a 15-second Flash Challenge and a daily challenge"], ["Leaderboard", "Leaderboards per mode, ratings, a share card and challenge links"], ["Themes", "Football goal, ice-hockey net, basketball floor pads, handball goal, a multi-sport reaction wall and a concert stage"], ["Branding", "Your own targets, logos, colours and field layout, sponsor placements and a collection objective"], ["Plays on", "Phone first, also tablet and desktop"]], "src": "games/reaction-rush/index.html", "frame": "phone", "links": [["Play full screen", "games/reaction-rush/index.html"], ["Branding admin", "games/reaction-rush/index.html?admin=1"]], "catName": "Arcade games"}, "beat-master": {"cat": "arcade", "name": "Beat Master", "kicker": "Rhythm", "tagline": "Tap on the beat as the rings close, and build a ×5 combo.", "about": "Tap when the closing ring meets the target, right on the beat. Chain hits for up to a ×5 combo while the stage lights up and the crowd gets louder. Play a song through for the best score or go endless as the tempo rises.", "howto": "Tap when each ring closes on its target. Sound on.", "facts": [["Modes", "Song Challenge (30–60 s) and Endless with three lives and rising tempo"], ["Leaderboard", "Leaderboards, a share card and challenge links"], ["Music", "Hall of the Mountain King, Ode to Joy and three original synth tracks"], ["Branding", "Venue logo, sponsor, colours, prizes and tracks set in the admin"], ["Plays on", "Phone, tablet and desktop, with sound"]], "src": "games/beat-master/index.html", "frame": "phone", "links": [["Play full screen", "games/beat-master/index.html"], ["Branding admin", "games/beat-master/index.html?admin=1"]], "catName": "Arcade games"}, "crowd-power": {"cat": "live", "name": "Crowd Power", "kicker": "Live multiplayer", "tagline": "The whole crowd taps their phones to power up the big screen together.", "about": "Fans scan a QR code, with no app and no sign-up. Their taps fill one shared meter on the big screen, and every milestone lights up more of the stadium until the target is hit and the celebration starts. An operator runs the rounds from a console. This demo runs everything in the page with a simulated crowd; at a venue, a small server runs on the local network.", "howto": "Tap the button on your phone as fast as feels fun, and watch the big screen fill up.", "facts": [["Screens", "Phone controller, a 16:9 big-screen presentation and an operator console"], ["Modes", "Collective goal, Battle of the Stands and Crowd vs Player, played by tapping, rhythm, charge-and-release or swiping"], ["Scenarios", "Stadium lights, concert stage, a mascot that scores, fireworks, a sponsor product that fills up and an image reveal"], ["Operator", "Round control, live monitoring, a simulated crowd, white-label editor, sponsor placements, rewards and analytics"], ["Plays on", "Fans' phones plus one big screen"]], "src": "games/crowd-power/index.html", "frame": "wide", "links": [["Open full screen", "games/crowd-power/index.html"]], "catName": "Live venue games"}};
+  const CATS = {"prize": "Prize games", "arcade": "Arcade games", "live": "Live venue games"};
+  const ALIAS = { 'sports-arcade': 'cat-arcade', 'sports-arcade-admin': 'cat-arcade' };
+  const $ = id => document.getElementById(id);
+  const home = $('home'), game = $('game'), frame = $('g-frame'), land = $('land');
+  const el = (tag, text, attrs) => { const n = document.createElement(tag); if (text) n.textContent = text; for (const k in attrs || {}) n.setAttribute(k, attrs[k]); return n; };
+  let lastCard = null;
 
-  function open(id, q, from) {
-    const g = games[id];
-    if (!g) return;
-    opener = from || null;
-    name.textContent = g.name + (q ? ' · admin' : '');
-    frame.src = g.src + (q || '');
-    play.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  function show(id) {
+    const g = GAMES[id];
+    home.hidden = true; game.hidden = false;
+    document.title = g.name + ' · Game library';
+    land.classList.toggle('wide', g.frame === 'wide');
+    $('g-cat').textContent = g.catName; $('g-cat').href = '#cat-' + g.cat;
+    $('g-kicker').textContent = g.kicker;
+    $('g-name').textContent = g.name;
+    $('g-tagline').textContent = g.tagline;
+    $('g-about').textContent = g.about;
+    $('g-how').textContent = g.howto;
+    $('g-facts').replaceChildren(...g.facts.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
+    $('g-links').replaceChildren(...g.links.map(([label, href], i) => el('a', label, { class: i ? 'btn' : 'btn go', href, target: '_blank', rel: 'noopener' })));
+    const others = Object.entries(GAMES).filter(([k, o]) => o.cat === g.cat && k !== id);
+    $('g-more-h').textContent = others.length ? 'More ' + g.catName.toLowerCase() : 'Other games';
+    const list = others.length ? others : Object.entries(GAMES).filter(([k]) => k !== id);
+    $('g-more').replaceChildren(...list.map(([k, o]) => el('a', o.name, { href: '#' + k })));
+    frame.title = g.name;
+    frame.src = g.src;
+    window.scrollTo(0, 0);
+    $('g-name').focus({ preventScroll: true });
   }
-  function close() {
-    play.classList.remove('open');
+  function showHome(anchor) {
     frame.src = 'about:blank';
-    document.body.style.overflow = '';
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    if (opener) opener.focus();
+    game.hidden = true; home.hidden = false;
+    document.title = 'Game Formats Gallery';
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView();
+    else if (lastCard) { lastCard.scrollIntoView({ block: 'center' }); lastCard.focus({ preventScroll: true }); }
+    else window.scrollTo(0, 0);
   }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-play]');
-    if (b) open(b.dataset.play, b.dataset.q, b);
-  });
-  closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && play.classList.contains('open')) close(); });
-  if (location.hash.slice(1) in games) open(location.hash.slice(1));
+  function route() {
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (ALIAS[h]) h = ALIAS[h];
+    if (GAMES[h]) { lastCard = document.querySelector('.card[href="#' + h + '"]'); show(h); }
+    else showHome(h);
+  }
+  window.addEventListener('hashchange', route);
+  route();
 }
 </script>
 </body>
