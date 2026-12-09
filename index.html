@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Formats Gallery</title>
+<meta name="claude:search" content="A gallery of playable browser game formats, shown like cartridges on an arcade shelf. Beat Master, a one-tap rhythm game on a concert stage; Match Mania, a white-label match-3 arcade game with sports, music, sponsor and festival themes; Tower Master, a physics tower-stacking game with branded cans and products; and Reaction Rush, a whack-a-target reflex challenge in a football goal, ice-hockey net, basketball court, handball goal, reaction wall or concert stage, measured in milliseconds; and Crowd Power, a live multiplayer audience game where a whole venue taps on their phones to power up the big screen, shown here as a single-page demo. All play right on the page. Also: game showcase, demo shelf, portfolio of game prototypes.">
+<style>
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-latin-800-normal.woff2) format('woff2')}
+/* VOICE occasion: a playful showcase you hand to a venue or sponsor
+   IDEA a shelf of game cartridges: each format is a boxed cart with its own screen art
+   PICTURE the Beat Master screen, a night stage with rings closing on the beat, drawn large
+   COLOUR brand: deep navy-purple #1f1451 ground and cases, orange #f35625 for the one action (navy text on it), white text
+   TYPE Poppins throughout: 800 for names, 400–700 for text
+   LAYOUT laptop: title row, then the featured cart (screen left 58%, label right), then the shelf; phone: title, screen, label, shelf */
+:root{color-scheme:dark;--bg:#1f1451;--ink:#ffffff;--case:#140c38;--case2:#2a1d66;--label:#2a1d66;--lab-ink:#ffffff;--coral:#f35625;--on-coral:#1f1451;--cyan:#ffb59c;--muted:rgba(255,255,255,.72);--slot:#261a5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:20px}
+p{margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:0}
+.top p{max-width:46ch;color:var(--muted);font-size:17px}
+.count{display:flex;gap:20px;font-weight:700;white-space:nowrap}
+.count b{font-family:Poppins,sans-serif;font-weight:800;font-size:32px;display:block;line-height:1}
+.count span{font-size:13px;color:var(--muted)}
+.cart{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);background:var(--case);border-radius:22px;padding:14px;gap:14px;box-shadow:0 10px 0 #0d0826}
+.screen{position:relative;border-radius:12px;overflow:hidden;min-height:360px;background:#0b0618;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.screen:focus-visible,.btn:focus-visible,.slot:focus-visible,.close:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.tap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--coral);color:var(--on-coral);font-weight:700;padding:10px 20px;border-radius:999px;white-space:nowrap;font-size:15px}
+.label{background:var(--label);color:var(--lab-ink);border-radius:12px;padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
+.genre{display:inline-flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--lab-ink) 10%,transparent)}
+.chip.live{background:var(--coral);color:var(--on-coral)}
+.label p{font-size:16px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}
+dt{font-weight:700;white-space:nowrap}
+dd{margin:0;color:color-mix(in srgb,var(--lab-ink) 78%,transparent)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{appearance:none;border:0;font:700 16px Poppins,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.go{background:var(--coral);color:var(--on-coral)}
+.btn.go:hover{background:#ff6a3d}
+.btn.alt{background:transparent;color:var(--lab-ink);box-shadow:inset 0 0 0 2px currentColor}
+.btn.alt:hover{background:color-mix(in srgb,var(--lab-ink) 8%,transparent)}
+.shelf-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px}
+.shelf-head p{color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:18px;border-bottom:10px solid var(--case)}
+.slot{appearance:none;border:0;text-align:left;font:inherit;color:inherit;background:none;padding:0;display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.slot .art{aspect-ratio:4/3;border-radius:14px;background:var(--case);padding:8px;position:relative}
+.slot .art svg{width:100%;height:100%;border-radius:8px;display:block}
+.slot:hover .art{transform:translateY(-4px)}
+.slot .art{transition:transform .15s}
+.slot.soon{cursor:default}
+.slot.soon:hover .art{transform:none}
+.slot.soon .art{background:var(--slot);border:3px dashed color-mix(in srgb,var(--ink) 35%,transparent);display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 55%,transparent);font-size:44px;font-family:Poppins,sans-serif;font-weight:800}
+.slot h3{font-size:18px}
+.slot small{font-size:14px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.notes h3{margin-bottom:6px}
+.notes p{color:var(--muted);font-size:15px}
+footer{font-size:14px;color:var(--muted);border-top:2px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:18px}
+#play{position:fixed;inset:0;z-index:20;background:#1f1451;display:none;flex-direction:column}
+#play.open{display:flex}
+#play header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(12px,env(safe-area-inset-left,0px));color:#fff;background:#140c38;font-weight:700}
+#play iframe{flex:1;border:0;width:100%;background:#1f1451}
+.close{appearance:none;border:0;background:var(--coral);color:var(--on-coral);font:700 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}
+@keyframes close{0%{transform:scale(2.3);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes hit{0%,88%{opacity:0;transform:scale(1)}94%{opacity:.9;transform:scale(1.25)}100%{opacity:0;transform:scale(1.5)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:close 1.4s cubic-bezier(.4,0,.9,.6) infinite}
+.ring.b{animation-delay:.7s}
+.burst{transform-box:fill-box;transform-origin:center;animation:hit 1.4s linear infinite}
+@media(prefers-reduced-motion:reduce){.ring,.burst{animation:none}.ring.b{display:none}.slot .art{transition:none}}
+@media(max-width:860px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.cart{grid-template-columns:minmax(0,1fr)}.screen{min-height:0;aspect-ratio:16/11}}
+@media(max-width:420px){.count{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="band top wrap">
+    <div>
+      <h1>Game formats</h1>
+      <p>Short branded browser games for venues, sponsors and artists. Pick a cartridge and play it right here.</p>
+    </div>
+    <div class="count"><div><b>5</b><span>playable</span></div><div><b>+</b><span>more coming</span></div></div>
+  </section>
+
+  <section class="band wrap" aria-labelledby="bm-title">
+    <article class="cart" id="beat-master">
+      <button class="screen" type="button" data-play="beat-master" aria-label="Play Beat Master">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d0b3d"/><stop offset="1" stop-color="#07040f"/></linearGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b14dff" stop-opacity=".55"/><stop offset="1" stop-color="#b14dff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="beam2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38e1ff" stop-opacity=".45"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1458"/><stop offset="1" stop-color="#0d0620"/></linearGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#sky)"/>
+          <polygon points="90,0 130,0 260,330 150,330" fill="url(#beam)"/>
+          <polygon points="510,0 550,0 490,330 380,330" fill="url(#beam)"/>
+          <polygon points="300,0 340,0 420,330 220,330" fill="url(#beam2)" opacity=".7"/>
+          <g id="eq"></g>
+          <rect x="0" y="300" width="640" height="120" fill="url(#floor)"/>
+          <rect x="0" y="300" width="640" height="3" fill="#b14dff" opacity=".7"/>
+          <g transform="translate(320 196)">
+            <circle r="112" fill="none" stroke="#b14dff" stroke-width="2" opacity=".25"/>
+            <circle class="burst" r="56" fill="none" stroke="#fff6d6" stroke-width="10"/>
+            <circle class="ring" r="56" fill="none" stroke="#b14dff" stroke-width="7"/>
+            <circle class="ring b" r="56" fill="none" stroke="#b14dff" stroke-width="7"/>
+            <circle r="56" fill="none" stroke="#38e1ff" stroke-width="8"/>
+            <circle r="44" fill="#38e1ff" opacity=".16"/>
+            <circle r="16" fill="#38e1ff"/>
+          </g>
+          <text x="320" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">BEAT MASTER</text>
+          <text x="320" y="86" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#ffd23a">PERFECT ×4  ·  COMBO 32</text>
+          <g id="crowd" fill="#05020c"></g>
+        </svg>
+        <span class="tap">▶ Tap to play</span>
+      </button>
+      <div class="label">
+        <div class="genre"><span class="chip live">Playable</span><span class="chip">Rhythm</span><span class="chip">One tap</span></div>
+        <h2 id="bm-title">Beat Master</h2>
+        <p>Tap when the closing ring meets the target, right on the beat. Chain hits for up to ×5 combo while the stage lights up and the crowd gets louder.</p>
+        <dl>
+          <dt>Modes</dt><dd>Song Challenge (30–60 s) and Endless with 3 lives and rising tempo</dd>
+          <dt>Music</dt><dd>Hall of the Mountain King, Ode to Joy and three original synth tracks</dd>
+          <dt>Branding</dt><dd>Venue logo, sponsor, colours, prizes and tracks set in the admin screen</dd>
+          <dt>Extras</dt><dd>Leaderboard, share card, challenge links, analytics</dd>
+          <dt>Plays on</dt><dd>Phone, tablet and desktop, with sound</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn go" type="button" data-play="beat-master">▶ Play</button>
+          <button class="btn alt" type="button" data-play="beat-master" data-q="?admin=1">Branding admin</button>
+          <a class="btn alt" href="games/beat-master/index.html">Open on its own</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="band wrap" aria-labelledby="mm-title">
+    <article class="cart" id="match-mania">
+      <button class="screen" type="button" data-play="match-mania" aria-label="Play Match Mania">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="mm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a4a"/><stop offset="1" stop-color="#050a1c"/></linearGradient>
+            <linearGradient id="mm-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3e"/><stop offset="1" stop-color="#0c3a1d"/></linearGradient>
+            <linearGradient id="mm-flood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#mm-sky)"/>
+          <polygon points="60,0 90,0 230,300 120,300" fill="url(#mm-flood)"/>
+          <polygon points="580,0 550,0 520,300 410,300" fill="url(#mm-flood)"/>
+          <rect x="0" y="330" width="640" height="90" fill="url(#mm-pitch)"/>
+          <rect x="170" y="118" width="300" height="12" rx="3" fill="#05020c"/>
+          <text x="320" y="128" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#ffc93c" letter-spacing="2">MATCHDAY CHALLENGE  ◆  POWERED BY PULSE</text>
+          <rect x="188" y="138" width="264" height="224" rx="16" fill="#0a1430" opacity=".9" stroke="#fff6d6" stroke-opacity=".15"/>
+          <rect x="207" y="157" width="26" height="26" rx="6" fill="#2f6bff"/><polygon points="260,155 275,182 245,182" fill="#39ffb6"/><circle cx="300" cy="170" r="14" fill="#ffc93c"/><polygon points="340,155 355,182 325,182" fill="#ff9f1c"/><circle cx="380" cy="170" r="14" fill="#ff5a4e"/><circle cx="420" cy="170" r="14" fill="#ff5a4e"/><rect x="207" y="197" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="260" cy="210" r="14" fill="#ffc93c"/><circle cx="300" cy="210" r="14" fill="#ffc93c"/><circle cx="340" cy="210" r="14" fill="#ffc93c"/><circle cx="380" cy="210" r="14" fill="#ff5a4e"/><rect x="407" y="197" width="26" height="26" rx="6" fill="#b14dff"/><polygon points="220,235 235,262 205,262" fill="#39ffb6"/><rect x="242" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="260" cy="250" r="14" fill="#ffc93c"/><rect x="282" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="300" cy="250" r="14" fill="#ffc93c"/><rect x="322" y="232" width="36" height="36" rx="9" fill="#fff6d6" opacity=".22"/><circle cx="340" cy="250" r="14" fill="#ffc93c"/><rect x="367" y="237" width="26" height="26" rx="6" fill="#b14dff"/><polygon points="420,235 435,262 405,262" fill="#39ffb6"/><polygon points="220,275 235,302 205,302" fill="#39ffb6"/><rect x="247" y="277" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="300" cy="290" r="14" fill="#ffc93c"/><polygon points="340,275 355,302 325,302" fill="#39ffb6"/><rect x="367" y="277" width="26" height="26" rx="6" fill="#2f6bff"/><circle cx="420" cy="290" r="14" fill="#ffc93c"/><polygon points="220,315 235,342 205,342" fill="#ff9f1c"/><polygon points="260,315 275,342 245,342" fill="#39ffb6"/><polygon points="300,315 315,342 285,342" fill="#39ffb6"/><rect x="327" y="317" width="26" height="26" rx="6" fill="#2f6bff"/><rect x="367" y="317" width="26" height="26" rx="6" fill="#2f6bff"/><polygon points="420,315 435,342 405,342" fill="#39ffb6"/>
+          <text x="320" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">MATCH MANIA</text>
+          <text x="320" y="88" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#ffc93c">CASCADE ×3  ·  2,530 PTS</text>
+        </svg>
+        <span class="tap">▶ Tap to play</span>
+      </button>
+      <div class="label">
+        <div class="genre"><span class="chip live">Playable</span><span class="chip">Match-3</span><span class="chip">Swipe</span></div>
+        <h2 id="mm-title">Match Mania</h2>
+        <p>Swap neighbouring objects to line up three or more. Match four, five or a T shape for Line Blasts, Colour Blasts and Explosions, then chain them into cascades.</p>
+        <dl>
+          <dt>Modes</dt><dd>Time Attack, Move Challenge, Endless and a daily board that's the same for everyone</dd>
+          <dt>Themes</dt><dd>Stadium, concert, sponsor product and festival, each with its own arena and sounds</dd>
+          <dt>Branding</dt><dd>Upload your own objects, logo, sponsor, colours, scoring and demo rewards in the admin</dd>
+          <dt>Extras</dt><dd>Sponsor collection challenge, campaign objectives, leaderboards, share card, analytics</dd>
+          <dt>Plays on</dt><dd>Phone, tablet and desktop, with touch, mouse or keyboard</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn go" type="button" data-play="match-mania">▶ Play</button>
+          <button class="btn alt" type="button" data-play="match-mania" data-q="?admin=1">Branding admin</button>
+          <a class="btn alt" href="games/match-mania/index.html">Open on its own</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="band wrap" aria-labelledby="tm-title">
+    <article class="cart" id="tower-master">
+      <button class="screen" type="button" data-play="tower-master" aria-label="Play Tower Master">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="tm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a8a"/><stop offset=".45" stop-color="#141a3a"/><stop offset="1" stop-color="#120a10"/></linearGradient>
+            <linearGradient id="tm-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8102e" stop-opacity=".45"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></linearGradient>
+            <linearGradient id="tm-ped" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1410"/><stop offset=".35" stop-color="#4a3626"/><stop offset="1" stop-color="#140e0b"/></linearGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#tm-sky)"/>
+          <g fill="#fff" opacity=".7"><circle cx="70" cy="40" r="1.5"/><circle cx="150" cy="22" r="1"/><circle cx="520" cy="30" r="1.5"/><circle cx="590" cy="70" r="1"/><circle cx="450" cy="14" r="1"/></g>
+          <polygon points="80,120 100,120 220,420 90,420" fill="url(#tm-beam)"/>
+          <polygon points="560,120 540,120 470,420 360,420" fill="url(#tm-beam)"/>
+          <line x1="0" y1="232" x2="640" y2="232" stroke="#f5c542" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>
+          <text x="16" y="226" font-family="Poppins, sans-serif" font-weight="800" font-size="14" fill="#f5c542">5 ✓</text>
+          <rect x="0" y="-2" width="640" height="14" fill="#f5c542"/><g fill="#111"><polygon points="0,-2 12,-2 4,12 -8,12"/><polygon points="28,-2 40,-2 32,12 20,12"/><polygon points="56,-2 68,-2 60,12 48,12"/><polygon points="84,-2 96,-2 88,12 76,12"/><polygon points="112,-2 124,-2 116,12 104,12"/><polygon points="140,-2 152,-2 144,12 132,12"/><polygon points="168,-2 180,-2 172,12 160,12"/><polygon points="196,-2 208,-2 200,12 188,12"/><polygon points="224,-2 236,-2 228,12 216,12"/><polygon points="252,-2 264,-2 256,12 244,12"/><polygon points="280,-2 292,-2 284,12 272,12"/><polygon points="308,-2 320,-2 312,12 300,12"/><polygon points="336,-2 348,-2 340,12 328,12"/><polygon points="364,-2 376,-2 368,12 356,12"/><polygon points="392,-2 404,-2 396,12 384,12"/><polygon points="420,-2 432,-2 424,12 412,12"/><polygon points="448,-2 460,-2 452,12 440,12"/><polygon points="476,-2 488,-2 480,12 468,12"/><polygon points="504,-2 516,-2 508,12 496,12"/><polygon points="532,-2 544,-2 536,12 524,12"/><polygon points="560,-2 572,-2 564,12 552,12"/><polygon points="588,-2 600,-2 592,12 580,12"/><polygon points="616,-2 628,-2 620,12 608,12"/><polygon points="644,-2 656,-2 648,12 636,12"/></g>
+          <rect x="300" y="12" width="70" height="26" rx="5" fill="#1f2937"/><circle cx="362" cy="20" r="3" fill="#22c55e"/>
+          <line x1="332" y1="38" x2="332" y2="-0" stroke="#d1d5db" stroke-width="2"/><line x1="338" y1="38" x2="338" y2="0" stroke="#d1d5db" stroke-width="2"/>
+          <rect x="312" y="34" width="46" height="10" rx="3" fill="#374151"/>
+          <rect x="268" y="352" width="104" height="18" rx="3" fill="#cfcfd4"/>
+          <rect x="278" y="370" width="84" height="60" fill="url(#tm-ped)"/>
+          <g transform="translate(320 322) rotate(0)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c8102e"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(324 262) rotate(0)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c3c9d2"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#1d4ed8"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(317 202) rotate(1)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#1e3a8a"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(326 142) rotate(-1)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#15803d"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(330 82) rotate(2)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#d4a72c"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#111"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(335 22) rotate(3)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c8102e"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#f5c542"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g><g transform="translate(341 -38) rotate(4)"><rect x="-17" y="-30" width="34" height="60" rx="4" fill="#c3c9d2"/><rect x="-17" y="-30" width="34" height="5" rx="2" fill="#d8dce3"/><rect x="-17" y="25" width="34" height="5" rx="2" fill="#aeb4bf"/><rect x="-17" y="10" width="34" height="5" fill="#1d4ed8"/><rect x="-11" y="-24" width="4" height="46" fill="#fff" opacity=".22"/><polygon points="-8,0 -2,-9 4,0" fill="#fff"/></g>
+          <text x="472" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">TOWER</text>
+          <text x="472" y="124" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff6d6" letter-spacing="1">MASTER</text>
+          <text x="472" y="150" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#f5c542">18 CANS  ·  PERFECT!</text>
+          <g fill="#030206"><circle cx="40" cy="392" r="9"/><rect x="30" y="400" width="20" height="30"/><circle cx="90" cy="388" r="9"/><rect x="80" y="396" width="20" height="30"/><rect x="96" y="356" width="5" height="36"/><circle cx="150" cy="394" r="9"/><rect x="140" y="402" width="20" height="30"/><circle cx="210" cy="390" r="9"/><rect x="200" y="398" width="20" height="30"/><circle cx="430" cy="392" r="9"/><rect x="420" y="400" width="20" height="30"/><circle cx="490" cy="388" r="9"/><rect x="480" y="396" width="20" height="30"/><rect x="497" y="352" width="5" height="38"/><circle cx="550" cy="394" r="9"/><rect x="540" y="402" width="20" height="30"/><circle cx="605" cy="390" r="9"/><rect x="595" y="398" width="20" height="30"/></g>
+        </svg>
+        <span class="tap">▶ Tap to play</span>
+      </button>
+      <div class="label">
+        <div class="genre"><span class="chip live">Playable</span><span class="chip">Physics stacking</span><span class="chip">One tap</span></div>
+        <h2 id="tm-title">Tower Master</h2>
+        <p>Drop products from a swinging crane and stack them as high as you can. Every can is a real physics object, so the tower leans, wobbles, recovers and sometimes comes crashing down.</p>
+        <dl>
+          <dt>Modes</dt><dd>Classic Tower, Speed Stack (60 s), Variety Tower with mixed shapes, and a daily tower that's the same for everyone</dd>
+          <dt>Themes</dt><dd>Beverage cans, sports club merch, music gear and retail products, climbing from the venue floor into space</dd>
+          <dt>Branding</dt><dd>Upload your own products with weight, grip and collision shape, plus logo, sponsor placements and demo rewards in the admin</dd>
+          <dt>Extras</dt><dd>Balance meter, height milestones, leaderboards, share card with your tower, challenge links, analytics</dd>
+          <dt>Plays on</dt><dd>Phone, tablet and desktop, with tap or Space</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn go" type="button" data-play="tower-master">▶ Play</button>
+          <button class="btn alt" type="button" data-play="tower-master" data-q="?admin=1">Branding admin</button>
+          <a class="btn alt" href="games/tower-master/index.html">Open on its own</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="band wrap" aria-labelledby="rr-title">
+    <article class="cart" id="reaction-rush">
+      <button class="screen" type="button" data-play="reaction-rush" aria-label="Play Reaction Rush">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="rr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050913"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>
+            <linearGradient id="rr-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145a2a"/><stop offset="1" stop-color="#1f7a3a"/></linearGradient>
+            <radialGradient id="rr-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+            <radialGradient id="rr-gold"><stop offset="0" stop-color="#facc15" stop-opacity=".7"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient>
+            <pattern id="rr-net" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="640" height="420" fill="url(#rr-sky)"/>
+          <circle cx="70" cy="30" r="70" fill="url(#rr-flood)"/><circle cx="570" cy="30" r="70" fill="url(#rr-flood)"/>
+          <g fill="#fffbe6"><rect x="50" y="20" width="40" height="16" rx="2"/><rect x="550" y="20" width="40" height="16" rx="2"/></g>
+          <g opacity=".75"><g fill="#1d4ed8"><circle cx="30" cy="70" r="5"/><circle cx="120" cy="64" r="5"/><circle cx="260" cy="70" r="5"/><circle cx="400" cy="66" r="5"/><circle cx="510" cy="72" r="5"/><circle cx="80" cy="96" r="5"/><circle cx="330" cy="92" r="5"/><circle cx="600" cy="94" r="5"/></g><g fill="#facc15"><circle cx="70" cy="68" r="5"/><circle cx="200" cy="72" r="5"/><circle cx="460" cy="68" r="5"/><circle cx="150" cy="94" r="5"/><circle cx="430" cy="96" r="5"/><circle cx="560" cy="66" r="5"/></g><g fill="#e5e7eb"><circle cx="170" cy="66" r="5"/><circle cx="350" cy="70" r="5"/><circle cx="240" cy="96" r="5"/><circle cx="520" cy="96" r="5"/></g></g>
+          <rect x="0" y="112" width="640" height="18" fill="#0b1a3a"/><text x="70" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f5c542">SUMMIT</text><text x="300" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#fff">HARBOR CITY FC</text><text x="520" y="125" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f5c542">SUMMIT</text>
+          <rect x="0" y="130" width="640" height="290" fill="url(#rr-pitch)"/>
+          <rect x="84" y="112" width="472" height="208" fill="#000" opacity=".25"/><rect x="84" y="112" width="472" height="208" fill="url(#rr-net)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 5"><circle cx="170" cy="160" r="30"/><circle cx="320" cy="160" r="30"/><circle cx="470" cy="160" r="30"/><circle cx="170" cy="225" r="30"/><circle cx="320" cy="225" r="30"/><circle cx="470" cy="225" r="30"/><circle cx="170" cy="290" r="30"/><circle cx="320" cy="290" r="30"/><circle cx="470" cy="290" r="30"/></g>
+          <g fill="none" stroke="#f8fafc" stroke-width="10"><path d="M80 324V108H560V324"/></g>
+          <circle cx="320" cy="225" r="46" fill="url(#rr-gold)"/>
+          <circle cx="320" cy="225" r="24" fill="#facc15"/><path d="M320 210l8 6-3 10h-10l-3-10z" fill="#a16207"/>
+          <circle cx="170" cy="160" r="24" fill="#f8fafc"/><path d="M170 146l8 6-3 10h-10l-3-10z" fill="#111827"/>
+          <circle cx="170" cy="160" r="36" fill="none" stroke="#38e1ff" stroke-width="4" opacity=".9"/>
+          <path d="M470 272l16 34h-32z" fill="#ef4444"/><rect x="460" y="306" width="20" height="5" fill="#ef4444"/><rect x="463" y="284" width="14" height="6" fill="#fff"/>
+          <text x="212" y="158" font-family="Poppins, sans-serif" font-weight="800" font-size="20" fill="#fde047">LIGHTNING!</text>
+          <text x="212" y="176" font-family="Poppins, sans-serif" font-weight="700" font-size="13" fill="#fff">184 ms · ×4 COMBO</text>
+          <line x1="0" y1="372" x2="640" y2="372" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        </svg>
+        <span class="tap">▶ Tap to play</span>
+      </button>
+      <div class="label">
+        <div class="genre"><span class="chip live">Playable</span><span class="chip">Reflex arcade</span><span class="chip">Tap targets</span></div>
+        <h2 id="rr-title">Reaction Rush</h2>
+        <p>Targets pop up across the goal and you hit them before they vanish. Every reaction is timed to the millisecond from the frame it appears. Speed earns bonuses, streaks build a ×5 multiplier, golden balls pay extra, and the red cone costs you.</p>
+        <dl>
+          <dt>Modes</dt><dd>Time Attack (15–90 s), Survival with three lives, a 20-target Reflex Test, a 15-second Flash Challenge and a daily seeded challenge</dd>
+          <dt>Themes</dt><dd>Football goal, ice-hockey net, basketball floor pads, handball goal, a multi-sport reaction wall and a concert stage with music</dd>
+          <dt>Branding</dt><dd>Your own targets, logos, colours and field layout (grids or drag-and-drop zones), sponsor placements, a collection objective and demo rewards</dd>
+          <dt>Extras</dt><dd>Reaction chart and zone heatmap, ratings, fictional athlete benchmarks, leaderboards per mode, share card and challenge links, analytics</dd>
+          <dt>Plays on</dt><dd>Phone first, also tablet and desktop</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn go" type="button" data-play="reaction-rush">▶ Play</button>
+          <button class="btn alt" type="button" data-play="reaction-rush" data-q="?admin=1">Branding admin</button>
+          <a class="btn alt" href="games/reaction-rush/index.html">Open on its own</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="band wrap" aria-labelledby="cp-title">
+    <article class="cart" id="crowd-power">
+      <button class="screen" type="button" data-play="crowd-power" aria-label="Play the Crowd Power demo">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0624"/><stop offset="1" stop-color="#34248a"/></linearGradient>
+            <linearGradient id="cp-pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3e"/><stop offset="1" stop-color="#2b9a50"/></linearGradient>
+            <linearGradient id="cp-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f35625" stop-opacity=".55"/><stop offset="1" stop-color="#f35625" stop-opacity="0"/></linearGradient>
+            <linearGradient id="cp-beam2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd166" stop-opacity=".5"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></linearGradient>
+            <radialGradient id="cp-flood"><stop offset="0" stop-color="#fffbe6" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#cp-sky)"/>
+          <polygon points="120,120 136,120 200,0 150,0" fill="url(#cp-beam)"/><polygon points="250,110 266,110 300,0 250,0" fill="url(#cp-beam2)"/><polygon points="380,110 396,110 420,0 370,0" fill="url(#cp-beam)"/><polygon points="510,120 526,120 500,0 450,0" fill="url(#cp-beam2)"/>
+          <circle cx="60" cy="40" r="80" fill="url(#cp-flood)"/><circle cx="580" cy="40" r="80" fill="url(#cp-flood)"/>
+          <g fill="#fffbe6"><rect x="36" y="28" width="48" height="18" rx="2"/><rect x="556" y="28" width="48" height="18" rx="2"/></g>
+          <path d="M20 250Q320 70 620 250V262H20Z" fill="#2a1d66"/>
+          <g><g fill="#f35625"><circle cx="80" cy="218" r="5"/><circle cx="150" cy="184" r="5"/><circle cx="240" cy="160" r="5"/><circle cx="330" cy="150" r="5"/><circle cx="420" cy="160" r="5"/><circle cx="510" cy="186" r="5"/><circle cx="110" cy="236" r="5"/><circle cx="290" cy="196" r="5"/><circle cx="470" cy="212" r="5"/></g><g fill="#ffd166"><circle cx="120" cy="200" r="5"/><circle cx="200" cy="172" r="5"/><circle cx="380" cy="158" r="5"/><circle cx="560" cy="214" r="5"/><circle cx="210" cy="220" r="5"/><circle cx="400" cy="200" r="5"/></g><g fill="#fff"><circle cx="280" cy="160" r="5"/><circle cx="460" cy="176" r="5"/><circle cx="350" cy="214" r="5"/><circle cx="160" cy="226" r="5"/></g></g>
+          <rect x="0" y="262" width="640" height="18" fill="#140c38"/><text x="40" y="275" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f35625">SUMMIT ENERGY</text><text x="270" y="275" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#fff">HARBOR CITY FC</text><text x="480" y="275" font-family="Poppins, sans-serif" font-weight="800" font-size="10" fill="#f35625">SUMMIT ENERGY</text>
+          <rect x="0" y="280" width="640" height="140" fill="url(#cp-pitch)"/>
+          <ellipse cx="320" cy="350" rx="110" ry="30" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+          <circle cx="420" cy="330" r="46" fill="#1f1451" opacity=".9"/><circle cx="420" cy="330" r="37" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="8"/>
+          <circle cx="420" cy="330" r="37" fill="none" stroke="#f35625" stroke-width="8" stroke-linecap="round" stroke-dasharray="174 233" transform="rotate(-90 420 330)"/>
+          <text x="420" y="338" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#fff">75%</text>
+          <text x="320" y="84" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#fff">FULL POWER</text>
+          <text x="320" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="30" fill="#ffd166">APPROACHING</text>
+          <g transform="translate(200 296)"><rect width="76" height="112" rx="14" fill="#140c38" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="38" cy="62" r="24" fill="#f35625"/><path d="M41 48L30 66H38L35 78L46 60H38Z" fill="#1f1451"/></g>
+        </svg>
+        <span class="tap">▶ Tap to try the demo</span>
+      </button>
+      <div class="label">
+        <div class="genre"><span class="chip live">Playable demo</span><span class="chip">Live multiplayer</span><span class="chip">Big screen + phones</span></div>
+        <h2 id="cp-title">Crowd Power</h2>
+        <p>The whole venue taps on their phones to power up the big screen together. Fans scan a QR code, with no app and no sign-up. Their taps fill one shared meter, and every milestone lights up more of the stadium until the target is hit and the celebration starts.</p>
+        <dl>
+          <dt>Interfaces</dt><dd>Phone controller, a 16:9 big-screen presentation and an operator console, all on one real-time server</dd>
+          <dt>Scenarios</dt><dd>Stadium lights, concert stage, a mascot that scores, fireworks, a sponsor product that fills up and an image reveal</dd>
+          <dt>Modes</dt><dd>Collective goal, Battle of the Stands and Crowd vs Player, played by tapping, rhythm, charge-and-release or swiping</dd>
+          <dt>Operator</dt><dd>Round control, live monitoring, a simulated crowd, white-label editor, sponsor placements, demo rewards and analytics</dd>
+          <dt>This demo</dt><dd>Runs the server inside the page with a simulated crowd. For real phones, the Node app runs on the venue network.</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn go" type="button" data-play="crowd-power">▶ Try the demo</button>
+          <a class="btn alt" href="games/crowd-power/index.html">Open on its own</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="band wrap" aria-labelledby="shelf-title">
+    <div class="shelf-head"><h2 id="shelf-title">The shelf</h2><p>New formats land here as they're built.</p></div>
+    <div class="shelf">
+      <button class="slot" type="button" data-play="beat-master">
+        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#12082a"/><polygon points="30,0 44,0 80,90 50,90" fill="#b14dff" opacity=".3"/><polygon points="130,0 116,0 110,90 80,90" fill="#38e1ff" opacity=".25"/><circle cx="80" cy="56" r="34" fill="none" stroke="#b14dff" stroke-width="3" opacity=".7"/><circle cx="80" cy="56" r="20" fill="none" stroke="#38e1ff" stroke-width="5"/><circle cx="80" cy="56" r="6" fill="#38e1ff"/><rect y="96" width="160" height="24" fill="#05020c"/></svg></div>
+        <h3>Beat Master</h3><small>Rhythm · playable now</small>
+      </button>
+      <button class="slot" type="button" data-play="match-mania">
+        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#0b1a4a"/><rect y="96" width="160" height="24" fill="#1f7a3e"/><rect x="38" y="14" width="84" height="84" rx="10" fill="#0a1430"/><circle cx="56" cy="32" r="9" fill="#ffc93c"/><circle cx="80" cy="32" r="9" fill="#ffc93c"/><circle cx="104" cy="32" r="9" fill="#ffc93c"/><rect x="47" y="47" width="18" height="18" rx="4" fill="#2f6bff"/><polygon points="80,46 90,64 70,64" fill="#39ffb6"/><rect x="95" y="47" width="18" height="18" rx="4" fill="#ff5a4e"/><polygon points="56,70 66,88 46,88" fill="#b14dff"/><circle cx="80" cy="80" r="9" fill="#2f6bff"/><rect x="95" y="71" width="18" height="18" rx="4" fill="#39ffb6"/></svg></div>
+        <h3>Match Mania</h3><small>Match-3 · playable now</small>
+      </button>
+      <button class="slot" type="button" data-play="tower-master">
+        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#141a3a"/><rect y="0" width="160" height="5" fill="#f5c542"/><rect x="54" y="98" width="52" height="8" rx="2" fill="#cfcfd4"/><rect x="60" y="106" width="40" height="14" fill="#3a2a1e"/><rect x="70" y="74" width="20" height="24" rx="3" fill="#c8102e"/><rect x="72" y="50" width="20" height="24" rx="3" fill="#c3c9d2"/><rect x="71" y="26" width="20" height="24" rx="3" fill="#d4a72c" transform="rotate(4 81 38)"/><rect x="76" y="5" width="12" height="12" rx="2" fill="#1f2937"/><rect x="74" y="15" width="16" height="6" rx="2" fill="#374151"/></svg></div>
+        <h3>Tower Master</h3><small>Physics stacking · playable now</small>
+      </button>
+      <button class="slot" type="button" data-play="reaction-rush">
+        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#0d1a33"/><rect y="70" width="160" height="50" fill="#1f7a3a"/><rect x="22" y="24" width="116" height="62" fill="#000" opacity=".3"/><path d="M20 88V22H140V88" fill="none" stroke="#f8fafc" stroke-width="4"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 3"><circle cx="50" cy="40" r="10"/><circle cx="80" cy="40" r="10"/><circle cx="110" cy="40" r="10"/><circle cx="50" cy="68" r="10"/><circle cx="110" cy="68" r="10"/></g><circle cx="80" cy="68" r="11" fill="#facc15"/><circle cx="50" cy="40" r="9" fill="#f8fafc"/><circle cx="50" cy="40" r="14" fill="none" stroke="#38e1ff" stroke-width="2"/><path d="M110 58l7 15h-14z" fill="#ef4444"/></svg></div>
+        <h3>Reaction Rush</h3><small>Reflex arcade · playable now</small>
+      </button>
+      <button class="slot" type="button" data-play="crowd-power">
+        <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#1f1451"/><polygon points="40,70 48,70 70,0 50,0" fill="#f35625" opacity=".4"/><polygon points="112,70 120,70 110,0 90,0" fill="#ffd166" opacity=".35"/><path d="M6 86Q80 36 154 86V92H6Z" fill="#2a1d66"/><g fill="#f35625"><circle cx="30" cy="78" r="3"/><circle cx="60" cy="64" r="3"/><circle cx="100" cy="64" r="3"/><circle cx="130" cy="78" r="3"/></g><g fill="#ffd166"><circle cx="45" cy="70" r="3"/><circle cx="80" cy="60" r="3"/><circle cx="115" cy="70" r="3"/></g><rect y="92" width="160" height="28" fill="#1f7a3e"/><circle cx="80" cy="34" r="18" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5"/><circle cx="80" cy="34" r="18" fill="none" stroke="#f35625" stroke-width="5" stroke-dasharray="85 113" transform="rotate(-90 80 34)"/></svg></div>
+        <h3>Crowd Power</h3><small>Live multiplayer · demo</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="band wrap notes" aria-label="What every format shares">
+    <div><h3>Branded in minutes</h3><p>Each format takes a venue's or sponsor's logo, colours and prizes from one settings file, with no code changes.</p></div>
+    <div><h3>Short sessions</h3><p>Built for a minute of play at a gig, in a queue or on a second screen, then a score worth sharing.</p></div>
+    <div><h3>Runs in the browser</h3><p>No app to install. Open a link or scan a code and play on any phone.</p></div>
+  </section>
+
+  <footer class="band wrap">Prototype builds for demos. Classic tunes in Beat Master are public-domain compositions arranged and synthesised in the browser.</footer>
+</main>
+
+<div id="play" role="dialog" aria-modal="true" aria-labelledby="play-name">
+  <header><span id="play-name">Beat Master</span><button class="close" type="button" id="close">Close ✕</button></header>
+  <iframe id="frame" title="Game" allow="autoplay; fullscreen"></iframe>
+</div>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const games = { 'beat-master': { name: 'Beat Master', src: 'games/beat-master/index.html' }, 'match-mania': { name: 'Match Mania', src: 'games/match-mania/index.html' }, 'tower-master': { name: 'Tower Master', src: 'games/tower-master/index.html' }, 'reaction-rush': { name: 'Reaction Rush', src: 'games/reaction-rush/index.html' }, 'crowd-power': { name: 'Crowd Power', src: 'games/crowd-power/index.html' } };
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  const eq = document.getElementById('eq');
+  for (let i = 0; i < 32; i++) {
+    const h = 18 + rnd() * 70 * (1 - Math.abs(i - 15.5) / 22);
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', 8 + i * 19.6); r.setAttribute('y', 296 - h);
+    r.setAttribute('width', 13); r.setAttribute('height', h); r.setAttribute('rx', 2);
+    r.setAttribute('fill', i % 3 ? '#b14dff' : '#38e1ff'); r.setAttribute('opacity', .35 + rnd() * .3);
+    eq.appendChild(r);
+  }
+  const crowd = document.getElementById('crowd');
+  for (let i = 0; i < 26; i++) {
+    const x = i * 26 + rnd() * 10, y = 380 + rnd() * 16, s = 14 + rnd() * 6;
+    const head = document.createElementNS(NS, 'circle');
+    head.setAttribute('cx', x); head.setAttribute('cy', y); head.setAttribute('r', s * .55);
+    const body = document.createElementNS(NS, 'rect');
+    body.setAttribute('x', x - s); body.setAttribute('y', y + s * .45); body.setAttribute('width', s * 2); body.setAttribute('height', 60); body.setAttribute('rx', s * .8);
+    crowd.append(head, body);
+    if (rnd() > .7) {
+      const arm = document.createElementNS(NS, 'rect');
+      arm.setAttribute('x', x + s * .5); arm.setAttribute('y', y - s * 2.4); arm.setAttribute('width', 6); arm.setAttribute('height', s * 2.6); arm.setAttribute('rx', 3);
+      crowd.appendChild(arm);
+    }
+  }
+
+  const play = document.getElementById('play');
+  const frame = document.getElementById('frame');
+  const name = document.getElementById('play-name');
+  const closeBtn = document.getElementById('close');
+  let opener = null;
+
+  function open(id, q, from) {
+    const g = games[id];
+    if (!g) return;
+    opener = from || null;
+    name.textContent = g.name + (q ? ' · admin' : '');
+    frame.src = g.src + (q || '');
+    play.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  function close() {
+    play.classList.remove('open');
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (opener) opener.focus();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-play]');
+    if (b) open(b.dataset.play, b.dataset.q, b);
+  });
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && play.classList.contains('open')) close(); });
+  if (location.hash.slice(1) in games) open(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
