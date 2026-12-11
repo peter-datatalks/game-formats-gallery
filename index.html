@@ -51,6 +51,12 @@ a{color:inherit}
 footer{font-size:14px;color:var(--muted);border-top:2px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:18px}
 /* game page */
 #game[hidden],#home[hidden]{display:none}
+.offline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--muted)}
+.offline[hidden],.offline [hidden]{display:none}
+.off-dot{width:10px;height:10px;border-radius:50%;background:#ffd166;flex:none}
+.offline.ready .off-dot{background:#5ad08a}
+.off-btn{font:700 14px Poppins,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--coral);color:var(--on-coral);cursor:pointer}
+.off-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--case2)}
 .back:hover{background:#3a2a85}
 .land{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head stage" "body stage";gap:18px 48px;margin-top:22px;align-items:start}
@@ -86,6 +92,16 @@ dd{margin:0;color:var(--muted)}
 @media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}.land{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "body"}.stage{position:static}.device{width:100%;height:calc(100svh - 24px);border-radius:22px;padding:6px}.device iframe{border-radius:17px}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.wide .device{aspect-ratio:auto;height:calc(100svh - 24px);max-height:none}}
 </style>
+<!-- offline:register -->
+<link rel="manifest" href="app/manifest.webmanifest">
+<meta name="theme-color" content="#1f1451">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});</script>
+<!-- offline:register -->
 </head>
 <body>
 <main id="home">
@@ -93,6 +109,11 @@ dd{margin:0;color:var(--muted)}
     <h1>Game library</h1>
     <p>Short branded browser games for clubs, venues and sponsors. Pick a game to read about it and play it right here.</p>
     <nav class="jump" aria-label="Categories"><a href="#cat-prize">Prize games</a><a href="#cat-arcade">Arcade games</a><a href="#cat-live">Live venue games</a></nav>
+    <div class="offline" id="offline" hidden>
+      <span class="off-dot" aria-hidden="true"></span><span id="off-text" role="status"></span>
+      <button class="off-btn" id="off-install" type="button" hidden>Install app</button>
+      <span class="off-hint" id="off-hint" hidden></span>
+    </div>
   </section>
 
   <section class="band wrap cat" id="cat-prize" aria-labelledby="h-prize">
@@ -645,6 +666,40 @@ dd{margin:0;color:var(--muted)}
   window.addEventListener('hashchange', route);
   route();
 }
+</script>
+
+<script>
+// Offline status and install button (service worker comes from tools/make-offline.mjs).
+(() => {
+  if (!('serviceWorker' in navigator) || !('caches' in window)) return;
+  const box = document.getElementById('offline'), text = document.getElementById('off-text');
+  const btn = document.getElementById('off-install'), hint = document.getElementById('off-hint');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const show = (msg, ready) => { box.hidden = false; text.textContent = msg; box.classList.toggle('ready', !!ready); };
+  const ready = () => {
+    show('All games are saved on this device and play offline.', true);
+    if (!standalone && !btn.hidden) return;
+    if (!standalone && ios) { hint.hidden = false; hint.textContent = 'To add it to your home screen, tap Share, then Add to Home Screen.'; }
+  };
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    const m = e.data || {};
+    if (m.type === 'offline-progress') show(`Saving games for offline play… ${Math.round(100 * m.done / m.total)}%`);
+    if (m.type === 'offline-ready') ready();
+    if (m.type === 'offline-missing') show('Saving games for offline play…');
+  });
+  navigator.serviceWorker.ready.then((reg) => reg.active && reg.active.postMessage('offline-status'));
+  let deferred = null;
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferred = e; btn.hidden = false; hint.hidden = true;
+    if (box.hidden) show('Install the game library as an app to play offline.');
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true;
+  });
+  addEventListener('appinstalled', () => { btn.hidden = true; });
+})();
 </script>
 </body>
 </html>
